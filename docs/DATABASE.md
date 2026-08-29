@@ -138,7 +138,7 @@ erDiagram
     }
 
     store_settings {
-        int user_id PK, FK
+        int user_id PK "FK -> users (1:1)"
         json settings
         timestamp updated_at
     }
