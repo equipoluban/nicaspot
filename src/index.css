@@ -1,0 +1,194 @@
+@import url('https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+      font-family: 'Inter', sans-serif;
+      @apply bg-background text-on-background antialiased;
+  }
+}
+
+.neon-border {
+    border: 1px solid transparent;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .neon-border::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    border: 1px solid #ff6e40;
+    filter: blur(2px);
+    opacity: 0.7;
+    transition: opacity 0.3s ease-in-out;
+    pointer-events: none;
+  }
+  
+  .neon-border:hover::before,
+  .neon-border:focus::before {
+    opacity: 1;
+  }
+  .react-select-container {
+    width: 100%;
+    font-size: 0.875rem;
+  }
+  
+  .react-select__control {
+    border-radius: 0.5rem;
+    border-color: #d1d5db;
+    min-height: 42px;
+  }
+  
+  .react-select__control--is-focused {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+  }
+  
+  .react-select__menu {
+    z-index: 10;
+  }
+  
+  .react-select__option--is-focused {
+    background-color: #e5e7eb;
+  }
+  
+  .react-select__option--is-selected {
+    background-color: #3b82f6;
+  }
+
+
+  .swal2-container {
+    z-index: 9999999 !important;
+  }
+
+  .swal2-popup {
+    border-radius: 12px !important;
+  }
+  
+  .swal2-close {
+    font-size: 24px !important;
+    color: #666 !important;
+  }
+  
+  .swal2-close:hover {
+    color: #333 !important;
+  }
+  
+  .qr-container {
+    padding: 10px;
+    background: white;
+    border-radius: 8px;
+    display: inline-block;
+  }
+  
+  .share-btn {
+    transition: all 0.3s ease;
+  }
+  
+  .share-btn:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+  
+
+  @keyframes slide-in {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+  }
+  
+  .animate-slide-in {
+    animation: slide-in 0.3s ease-out forwards;
+  }
+  
+  /* Transición suave para el sidebar */
+.sidebar-container {
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Para móviles: animación de entrada */
+@media (max-width: 767px) {
+  .sidebar-container {
+    transform: translateX(-100%);
+  }
+  
+  .sidebar-container.show {
+    transform: translateX(0);
+  }
+}
+
+
+
+/* Personalización adicional */
+.backdrop-blur-lg {
+  backdrop-filter: blur(16px);
+}
+
+/* Animaciones personalizadas */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Ocultar recuadros celestes de Craft.js en modo vista */
+.view-only-mode [class*="hover:ring"]:hover,
+.view-only-mode [class*="hover:border-dashed"]:hover {
+  box-shadow: none !important;
+  border-style: solid !important;
+  border-color: transparent !important;
+}
+.view-only-mode .ring-2 {
+  box-shadow: none !important;
+}
+
+/* ====== Galería de Medios: Animaciones ====== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideInRight {
+  from { transform: translateX(20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes scaleIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease forwards;
+}
+.animate-slideIn {
+  animation: slideInRight 0.2s ease forwards;
+}
+.animate-scaleIn {
+  animation: scaleIn 0.15s ease forwards;
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+

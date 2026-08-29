@@ -1,0 +1,126 @@
+version: '3.8'
+
+services:
+  # Base de Datos MySQL (Monolito Original - Solo Lectura para Migración)
+  db:
+    image: mysql:8.0
+    container_name: nicaspot_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password_seguro_cambiar
+      MYSQL_DATABASE: nicaspot_db
+      MYSQL_USER: nicaspot_user
+      MYSQL_PASSWORD: db_password_seguro_cambiar
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - nicaspot_net
+
+  # Base de Datos de Registro (Tenants)
+  mysql-registry:
+    image: mysql:8.0
+    container_name: nicaspot_registry
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password_seguro_cambiar
+      MYSQL_DATABASE: registry_db
+      MYSQL_USER: nicaspot_user
+      MYSQL_PASSWORD: db_password_seguro_cambiar
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_registry_data:/var/lib/mysql
+    networks:
+      - nicaspot_net
+
+  # Base de Datos Plantilla (Esquema base para nuevos tenants)
+  mysql-tenant-template:
+    image: mysql:8.0
+    container_name: nicaspot_tenant_template
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password_seguro_cambiar
+      MYSQL_DATABASE: tenant_template_db
+      MYSQL_USER: nicaspot_user
+      MYSQL_PASSWORD: db_password_seguro_cambiar
+    ports:
+      - "3308:3306"
+    volumes:
+      - mysql_template_data:/var/lib/mysql
+    networks:
+      - nicaspot_net
+  # Redis para Caché y Rate Limiting
+  redis:
+    image: redis:alpine
+    container_name: nicaspot_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - nicaspot_net
+
+  # Backend Node.js
+  backend:
+    build: 
+      context: ./backend_node
+      dockerfile: Dockerfile
+    container_name: nicaspot_backend
+    restart: unless-stopped
+    environment:
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_USER=nicaspot_user
+      - DB_PASSWORD=db_password_seguro_cambiar
+      - DB_NAME=nicaspot_db
+      - REGISTRY_DB_HOST=mysql-registry
+      - REGISTRY_DB_PORT=3306
+      - REGISTRY_DB_USER=nicaspot_user
+      - REGISTRY_DB_PASSWORD=db_password_seguro_cambiar
+      - REGISTRY_DB_NAME=registry_db
+      - TEMPLATE_DB_HOST=mysql-tenant-template
+      - TEMPLATE_DB_PORT=3306
+      - TEMPLATE_DB_USER=nicaspot_user
+      - TEMPLATE_DB_PASSWORD=db_password_seguro_cambiar
+      - REDIS_URL=redis://redis:6379
+      - PORT=5000
+      - JWT_SECRET=SUPER_SECRET_NICASPOT_KEY_CHANGE_ME_LATER
+      - SERVER_IP=2.25.100.67
+      - SERVER_CNAME=cname.nicaspot.com
+      # (Poner las demás variables de Firebase / ImgBB desde el .env aquí o montar el archivo)
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+      - mysql-registry
+      - mysql-tenant-template
+      - redis
+    networks:
+      - nicaspot_net
+
+  # Frontend React (Servido por Nginx interno)
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nicaspot_frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - nicaspot_net
+
+volumes:
+  mysql_data:
+  mysql_registry_data:
+  mysql_template_data:
+  redis_data:
+
+networks:
+  nicaspot_net:
+    driver: bridge

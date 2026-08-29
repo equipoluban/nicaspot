@@ -1,0 +1,701 @@
+<USER_REQUEST>
+ahora tengo varias plantillas qiue vouy a agregar en especifico 10 estas plantillas solo estarán disponibles si el cliente tiene una suscripción de pago, que se mapee en plantillas en la categoria Catálogos  y productos, que no los pueda seleeccionar si no tienen alguna suscripción <!-- Template: Boutique Minimalista -->
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NicaSpot - Minimalist Boutique Catalog</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f0f3ff",
+                        "on-primary-fixed": "#00174d",
+                        "background": "#f9f9ff",
+                        "on-secondary-fixed-variant": "#2d486d",
+                        "on-tertiary-fixed": "#001e2f",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#e7eeff",
+                        "tertiary-container": "#006895",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#b5c4ff",
+                        "tertiary-fixed": "#c9e6ff",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#cfdaf2",
+                        "secondary-fixed": "#d5e3ff",
+                        "secondary": "#455f87",
+                        "on-primary-fixed-variant": "#003dab",
+                        "surface-bright": "#f9f9ff",
+                        "secondary-container": "#b5d0fd",
+                        "surface-variant": "#d8e3fb",
+                        "surface": "#f9f9ff",
+                        "outline": "#737686",
+                        "surface-tint": "#1353d8",
+                        "inverse-surface": "#263143",
+                        "on-tertiary-fixed-variant": "#004c6e",
+                        "surface-container-highest": "#d8e3fb",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#001c3b",
+                        "tertiary": "#004f72",
+                        "secondary-fixed-dim": "#adc8f5",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#dee8ff",
+                        "primary-fixed-dim": "#b5c4ff",
+                        "inverse-on-surface": "#ecf1ff",
+                        "primary": "#003fb1",
+                        "on-primary-container": "#d4dcff",
+                        "outline-variant": "#c3c5d7",
+                        "on-surface-variant": "#434654",
+                        "on-surface": "#111c2d",
+                        "tertiary-fixed-dim": "#89ceff",
+                        "primary-fixed": "#dbe1ff",
+                        "on-tertiary-container": "#bee2ff",
+                        "on-background": "#111c2d",
+                        "on-secondary-container": "#3e5980",
+                        "primary-container": "#1a56db",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xxl": "48px",
+                        "margin-mobile": "16px",
+                        "base": "4px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "margin-desktop": "32px",
+                        "gutter": "24px",
+                        "xl": "32px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-xl": ["Playfair Display", "serif"],
+                        "headline-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Playfair Display", "serif"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .hero-slide { transition: opacity 0.8s ease-in-out; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .whatsapp-float { animation: bounce-slight 2s infinite ease-in-out; }
+        @keyframes bounce-slight {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md antialiased overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation -->
+<nav class="bg-surface-container-lowest dark:bg-inverse-surface w-full sticky top-0 z-50 shadow-sm dark:shadow-none transition-all duration-200">
+<div class="flex justify-between items-center h-16 px-margin-desktop max-w-[1440px] mx-auto">
+<!-- Brand -->
+<a class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed tracking-tight hover:opacity-80 transition-opacity" href="#">
+                NicaSpot
+            </a>
+<!-- Desktop Links -->
+<ul class="hidden md:flex items-center gap-xl font-label-md text-label-md">
+<li><a class="text-primary dark:text-primary-fixed border-b-2 border-primary font-bold pb-1 transition-colors" href="#">Catalog</a></li>
+<li><a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Featured</a></li>
+<li><a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">About Us</a></li>
+<li><a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Contact</a></li>
+</ul>
+<!-- Actions -->
+<div class="flex items-center gap-md">
+<button aria-label="Search" class="hidden md:flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors p-sm rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">search</span>
+</button>
+<a class="hidden md:inline-flex items-center justify-center px-lg py-sm bg-primary text-on-primary font-label-md text-label-md rounded-full hover:bg-primary-container hover:text-on-primary-container transition-all shadow-sm active:opacity-80" href="#">
+                    Sign In
+                </a>
+<!-- Mobile Menu Toggle -->
+<button aria-label="Menu" class="md:hidden text-on-surface-variant p-sm rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<main>
+<!-- Hero Section (3 Slides) -->
+<section class="relative w-full h-[870px] min-h-[600px] overflow-hidden bg-surface-container-low" id="hero-slider">
+<!-- Slide 1 -->
+<div class="hero-slide absolute inset-0 w-full h-full opacity-100 z-10" id="slide-1">
+<div class="absolute inset-0 w-full h-full bg-cover bg-center" data-alt="A breathtaking, wide-angle fashion editorial shot featuring a model in a flowing, minimalist white silk dress standing in a sun-drenched, stark white architectural space. The high-key lighting creates soft, ambient shadows, emphasizing a clean, modern, light-mode aesthetic. The color palette is overwhelmingly pure white and subtle warm grays, projecting an elegant, high-end boutique mood." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDFOcbIN9GRt_BkAnwcAfVI_lRHPmF6R_gs2pACgcaZKgKXIoTcIRj0wOquNDaobLn8ojF1ChR2zLfAdm9rWp37rGhP9GMxpjGR-LCZKZKHOWIaoU13giK6PWeImgj3OcDt1mW8cYR1eS3BLB0f_s4qHfMt4lHEiF-h45bMNpjUUzRAJP0l_gF4_3_IKcKelojswO3njLdkvaR8FWaBeRDZN6VhffWkqs95hxjO5QkxKCMPm6ARxrwDfw')"></div>
+<!-- Subtle Gradient Overlay for Text Readability -->
+<div class="absolute inset-0 bg-gradient-to-r from-surface-container-lowest/70 via-surface-container-lowest/30 to-transparent"></div>
+<div class="relative z-20 flex items-center h-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="max-w-xl">
+<span class="block font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-md">New Arrivals</span>
+<h1 class="font-headline-xl text-headline-xl md:text-[64px] md:leading-[1.1] text-on-surface mb-lg">Elegance in Simplicity.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-xl max-w-md">Discover curated pieces designed for the modern minimalist. Effortless style meets meticulous craftsmanship.</p>
+<a class="inline-flex items-center justify-center px-xl py-md bg-on-surface text-surface-container-lowest font-label-md text-label-md rounded-none hover:bg-primary hover:text-on-primary transition-all duration-300 shadow-sm" href="#">
+                            Shop Collection
+                        </a>
+</div>
+</div>
+</div>
+<!-- Slide Controls -->
+<div class="absolute bottom-xl left-0 right-0 z-30 flex justify-center gap-sm">
+<button aria-label="Slide 1" class="w-12 h-1 bg-on-surface rounded-full opacity-100 transition-opacity"></button>
+<button aria-label="Slide 2" class="w-12 h-1 bg-on-surface/30 rounded-full hover:bg-on-surface/60 transition-opacity"></button>
+<button aria-label="Slide 3" class="w-12 h-1 bg-on-surface/30 rounded-full hover:bg-on-surface/60 transition-opacity"></button>
+</div>
+</section>
+<!-- Our Story / Philosophy -->
+<section class="py-[120px] px-margin-mobile md:px-margin-desktop max-w-[1024px] mx-auto text-center">
+<span class="block font-label-sm text-label-sm text-primary uppercase tracking-widest mb-lg">Our Story</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xl max-w-3xl mx-auto">We believe that true luxury whispers, rather than shouts. Every piece is a testament to thoughtful design.</h2>
+<div class="w-16 h-px bg-outline-variant mx-auto mb-xl"></div>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
+                Founded on the principles of essentialism, NicaSpot curates collections that transcend fleeting trends. We source materials ethically and partner with artisans who share our vision for enduring quality and quiet sophistication.
+            </p>
+</section>
+<!-- Curated Collection (Horizontal Slider) -->
+<section class="py-xxl bg-surface-container-low overflow-hidden">
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop mb-xl flex justify-between items-end">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Curated Collection</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-sm">Handpicked essentials for this season.</p>
+</div>
+<a class="hidden md:inline-flex items-center gap-xs font-label-md text-label-md text-primary hover:text-primary-container transition-colors" href="#">
+                    View All <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<!-- Slider Container -->
+<div class="flex overflow-x-auto gap-gutter px-margin-mobile md:px-margin-desktop pb-lg hide-scrollbar snap-x snap-mandatory">
+<!-- Product 1 -->
+<div class="flex-none w-[280px] md:w-[360px] snap-start group">
+<div class="aspect-[3/4] mb-md overflow-hidden bg-surface rounded-none relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="A minimalist flat lay product shot of a sleek, structural leather handbag in warm beige. The bag rests on a pristine white marble surface illuminated by soft, natural studio lighting that casts delicate shadows. The scene embodies a clean, modern, high-end boutique aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRd9fkWSldDCHMOPJ1Pzes5GmgbDNnnQztsxraz9lUbcSsY312tpiwpLhn6r_kojPSKtH8q5gEFpq5AHJxlzs9kjizeSH-gcbktfwm2jyTsx1HwlPEZxib1cxbtukqlMYnCUC9lpFstkVuOBaUJy-7Gidvm21Be-IlklLqGU4kOWd-H-cZ_HM6ZkWZ2RiJYR56DWl4hk7At7cPKMPrcj23LzKo9z9aTy9s7BaCGkPu7rE6rv7RRWJsmQ"/>
+<div class="absolute top-sm right-sm bg-surface-container-lowest/90 px-sm py-xs text-xs font-label-sm text-on-surface uppercase tracking-wider backdrop-blur-sm">New</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">The Structured Tote</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Italian Leather</p>
+</div>
+<span class="font-label-md text-label-md text-on-surface">$245</span>
+</div>
+</div>
+<!-- Product 2 -->
+<div class="flex-none w-[280px] md:w-[360px] snap-start group">
+<div class="aspect-[3/4] mb-md overflow-hidden bg-surface rounded-none relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="A close-up studio shot of a delicate, minimalist gold pendant necklace resting on a smooth, matte off-white plaster plinth. The lighting is bright and soft, typical of a modern light-mode UI, creating subtle gradients that highlight the jewelry's elegant simplicity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC77LRQmR0UuHM7l_ngHXyv-KH0T-8tb9oWgr-fsA_-Mo5ycDU1HfjQvC0HFVH2P3Wzf_i_xm8LeTC3M1CE_N25c6IhqGr3Px4SFHcQGHkxwyzE_FAaw5hNF5BJ3uQNHsCMpoIhPHOV1aNq5NfzYJXQuRR_qYeCWP58wJDTArq3oLEROTCim92SaYG_hF80kEldgtnrjmAP9S5myD_ZFzxMFC44LPSnxA02yd72M99aLj53Zexv9o1lCA"/>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Aura Pendant</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">14k Solid Gold</p>
+</div>
+<span class="font-label-md text-label-md text-on-surface">$180</span>
+</div>
+</div>
+<!-- Product 3 -->
+<div class="flex-none w-[280px] md:w-[360px] snap-start group">
+<div class="aspect-[3/4] mb-md overflow-hidden bg-surface rounded-none relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="A minimalist lifestyle shot featuring a neatly folded, perfectly textured cashmere sweater in a soft oatmeal hue. It sits on a minimalist, light ash wood chair against a stark white background. The bright, diffuse lighting enhances the premium texture, fitting a modern, clean boutique aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbcUXu6j5Qt6iSpYJQErZ_q4ALvsZfUFqwsUoJFncItXMSjt21z0VPYwiyDVqs8Mc9sp_ZNAoW5clFdoUtY6X8qbQlmR-eorTdBlZNj-gvpYT37I3npCUilp2IlHs0DukVcNmMsJKFr4VKQ25S1a0AXy2YJ-92Yd_sODOfP0cg24UkmMHZOCWrTZnv2arODSFp3rXpk0EC62XhvQBKoCLXVE5sohrio_h6cGgDVWo61Gbzb8Wh4wFvMg"/>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Essential Cashmere</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Ethically Sourced</p>
+</div>
+<span class="font-label-md text-label-md text-on-surface">$320</span>
+</div>
+</div>
+<!-- Product 4 -->
+<div class="flex-none w-[280px] md:w-[360px] snap-start group">
+<div class="aspect-[3/4] mb-md overflow-hidden bg-surface rounded-none relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="An elegant, minimalist still life of luxury skincare bottles made of frosted glass with clean, sans-serif typography. The bottles are arranged asymmetrically on a glossy white pedestal bathed in high-key, luminous white light, reflecting a pure, sophisticated modern brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByG0eXR3hW8xsmi0-_P-Z-J0wYy1n1eb0X76ZgIHgxkNSiNUz_fLbFiAKNwiVNimDN8XHqvhdklNT1TyNYD6ifi6aK5tmOc1c2QuuZ6aRK0lf8VnJ4rdYNv5WV4xOFGKLRoQxHRR_Hby1aChuinG8-SbiCHV2A6hG0q2q1SlHNkCJ076R-gQt9JRz8Xnf1_LOKqiS3ni9Rdrhn14kgr6Y2Dopcr6JSsOkiTI2R3h762cBrYFAAwn3rbg"/>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Botanical Serum</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Skincare</p>
+</div>
+<span class="font-label-md text-label-md text-on-surface">$85</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 4-Column Product Grid -->
+<section class="py-xxl px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto">
+<div class="text-center mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">The Edit</h2>
+<div class="w-12 h-px bg-primary mx-auto mt-md"></div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-gutter gap-y-xl">
+<!-- Grid Item 1 -->
+<div class="group cursor-pointer">
+<div class="aspect-square bg-surface-container mb-md overflow-hidden relative">
+<img class="w-full h-full object-cover mix-blend-multiply group-hover:scale-105 transition-transform duration-500" data-alt="A minimalist overhead shot of a pair of sleek, architectural black sunglasses resting on a stark white background. The composition is highly geometric and clean. The lighting is crisp, casting sharp, definitive shadows that add depth to the bright, modern light-mode setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPPNo6DOmpMt5jCJAY_TeDSOtmOeND28htVLsrFZIXTbxdFmjSPYyjjgtgssSR7UFcDpu7MEjyYdJlbluSEkWePfxAjYIZscJ1IRsN__YEzizgUGgjUJaftPxHFDdN4yMfSzbG7wV6ve7SeDFB7SVsKQx7aLy9a59LwgFLnVJ_tmo5E_Qd8THSaRJ0ubx0jjNob-3wyUhcFK4PtPAXd28yvIwZKPKMImwMg5appUnkZGzaPPJj6XDJxQ"/>
+</div>
+<div class="text-center">
+<h3 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Onyx Shades</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">$120</p>
+</div>
+</div>
+<!-- Grid Item 2 -->
+<div class="group cursor-pointer">
+<div class="aspect-square bg-surface-container mb-md overflow-hidden relative">
+<img class="w-full h-full object-cover mix-blend-multiply group-hover:scale-105 transition-transform duration-500" data-alt="A minimalist product photo of a simple, unglazed ceramic vase holding a single dried sculptural branch. Set against a seamless pure white backdrop. The soft, diffuse lighting emphasizes form and negative space, aligning perfectly with a clean, high-end boutique aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBDW5Iw3RfnVnDnV1hSybcEvXDoHgDxQtLluZCOdgQbfi3Bs5LPtqvSGwe5m3jM1hqR-hQJPk_QHpG78lYPHnlGqa70OHHOQq9R7M5KZKVTrqaWwr4GFSG9ZrZWexfrjhgxQfCh0B9AA877I8KtLXpsPhGrHVpwG0ECc1GwUm1jeoBvpOkN2_InjIjn0fBPwwRyfres3VPumeGN3l1Vd6RCvr3vjGnSuKrVVSUDj9a4gthUm_XIpuqGg"/>
+</div>
+<div class="text-center">
+<h3 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Artisan Vase</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">$95</p>
+</div>
+</div>
+<!-- Grid Item 3 -->
+<div class="group cursor-pointer">
+<div class="aspect-square bg-surface-container mb-md overflow-hidden relative">
+<img class="w-full h-full object-cover mix-blend-multiply group-hover:scale-105 transition-transform duration-500" data-alt="A close-up, high-key studio shot of a minimalist leather wallet in a muted taupe color. The wallet is positioned diagonally on a flawless white surface. The lighting is incredibly soft and bright, creating a serene, premium feel suitable for a modern luxury catalog." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOR3rvOGX-XUMR_FZGL7h1HdxEKaFDIq9frprInby9ruMPrt0hal02l6I8LF4sEhAKdCrA3s2bdKowFSupLvPICd39MwJyeMOv62CAoptSHK6sCJrPAvNOqGfy51970NrVPysTgd-TVI_BS8IzWO_6Q1QSlRlp064LbFvk4SHdfYzH2EJV5uutrESPfk543JmokiXfeYOkMgNvgG4tr5ckPUGrKlxKa416Zd9k31d9Cpi2jC_LV0W2fA"/>
+</div>
+<div class="text-center">
+<h3 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Slim Cardholder</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">$65</p>
+</div>
+</div>
+<!-- Grid Item 4 -->
+<div class="group cursor-pointer">
+<div class="aspect-square bg-surface-container mb-md overflow-hidden relative">
+<img class="w-full h-full object-cover mix-blend-multiply group-hover:scale-105 transition-transform duration-500" data-alt="A minimalist shot of a sleek, metallic silver fountain pen resting on top of a pristine, unlined white notebook. The background is a soft, pale gray, bathed in bright, even studio light. The aesthetic is highly organized, clean, and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBRA0p20prfOuecXK4QPH5zzawbuNDF5UveMhWdf1hNfk0K7GJIpEqNWvYiNuWEJ6JTCojBjwZdzdsfEyLzQotGQ7r4f4PK7RwL28TVQ6rF6wlXb11lgMQ8ua97oxFkey6Wl1-1r9OIXBGlYhLP6Qi3y9-O3JQqCO0Tltgqozcza6Ivw8WXirSRBm8FgEyEiOdgkesn_Yld5qz_xFk1pF6OM6rOrwZGpiE0TwRHQzorGzXDiUkxGDF3w"/>
+</div>
+<div class="text-center">
+<h3 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Signature Pen</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">$150</p>
+</div>
+</div>
+</div>
+<div class="text-center mt-xl">
+<button class="inline-flex items-center justify-center px-lg py-sm border border-outline text-on-surface font-label-md text-label-md hover:border-primary hover:text-primary transition-colors duration-300">
+                    Load More
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container-highest w-full py-xl flat no shadows text-center md:text-left border-t border-outline-variant/30">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop max-w-[1440px] mx-auto gap-gutter">
+<div class="mb-md md:mb-0">
+<span class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed block mb-sm">NicaSpot</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 NicaSpot. All rights reserved.</p>
+</div>
+<ul class="flex flex-wrap justify-center gap-md font-label-md text-label-md">
+<li><a class="text-on-surface-variant dark:text-outline hover:underline decoration-primary transition-all cursor-pointer" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant dark:text-outline hover:underline decoration-primary transition-all cursor-pointer" href="#">Terms of Service</a></li>
+<li><a class="text-on-surface-variant dark:text-outline hover:underline decoration-primary transition-all cursor-pointer" href="#">Shipping Info</a></li>
+<li><a class="text-on-surface-variant dark:text-outline hover:underline decoration-primary transition-all cursor-pointer" href="#">Returns</a></li>
+</ul>
+</div>
+</footer>
+<!-- Floating WhatsApp CTA -->
+<a aria-label="Contact us on WhatsApp" class="whatsapp-float fixed bottom-lg right-lg z-50 flex items-center justify-center w-14 h-14 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 group" href="#" style="background-color: #25D366;">
+<svg class="w-8 h-8 text-white fill-current group-hover:scale-110 transition-transform" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path>
+</svg>
+</a>
+</body></html>
+
+<!-- Template: Tech & Gadgets (Dark) -->
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NicaSpot - Tech &amp; Gadgets</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom Neon Glow Utility */
+        .text-glow-primary {
+            text-shadow: 0 0 15px rgba(0, 63, 177, 0.6), 0 0 30px rgba(0, 63, 177, 0.4);
+        }
+        
+        /* Hide scrollbar for carousel */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-low": "#f0f3ff",
+                      "on-primary-fixed": "#00174d",
+                      "background": "#f9f9ff",
+                      "on-secondary-fixed-variant": "#2d486d",
+                      "on-tertiary-fixed": "#001e2f",
+                      "on-tertiary": "#ffffff",
+                      "surface-container": "#e7eeff",
+                      "tertiary-container": "#006895",
+                      "on-error": "#ffffff",
+                      "inverse-primary": "#b5c4ff",
+                      "tertiary-fixed": "#c9e6ff",
+                      "error-container": "#ffdad6",
+                      "surface-dim": "#cfdaf2",
+                      "secondary-fixed": "#d5e3ff",
+                      "secondary": "#455f87",
+                      "on-primary-fixed-variant": "#003dab",
+                      "surface-bright": "#f9f9ff",
+                      "secondary-container": "#b5d0fd",
+                      "surface-variant": "#d8e3fb",
+                      "surface": "#f9f9ff",
+                      "outline": "#737686",
+                      "surface-tint": "#1353d8",
+                      "inverse-surface": "#263143",
+                      "on-tertiary-fixed-variant": "#004c6e",
+                      "surface-container-highest": "#d8e3fb",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed": "#001c3b",
+                      "tertiary": "#004f72",
+                      "secondary-fixed-dim": "#adc8f5",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "surface-container-high": "#dee8ff",
+                      "primary-fixed-dim": "#b5c4ff",
+                      "inverse-on-surface": "#ecf1ff",
+                      "primary": "#003fb1",
+                      "on-primary-container": "#d4dcff",
+                      "outline-variant": "#c3c5d7",
+                      "on-surface-variant": "#434654",
+                      "on-surface": "#111c2d",
+                      "tertiary-fixed-dim": "#89ceff",
+                      "primary-fixed": "#dbe1ff",
+                      "on-tertiary-container": "#bee2ff",
+                      "on-background": "#111c2d",
+                      "on-secondary-container": "#3e5980",
+                      "primary-container": "#1a56db",
+                      "on-secondary": "#ffffff",
+                      "error": "#ba1a1a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xxl": "48px",
+                      "margin-mobile": "16px",
+                      "base": "4px",
+                      "md": "16px",
+                      "sm": "8px",
+                      "xs": "4px",
+                      "margin-desktop": "32px",
+                      "gutter": "24px",
+                      "xl": "32px",
+                      "lg": "24px"
+              },
+              "fontFamily": {
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "headline-xl": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-xl": [
+                              "36px",
+                              {
+                                      "lineHeight": "44px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "30px",
+                              {
+                                      "lineHeight": "38px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-sans selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar (Shared Component) -->
+<header class="w-full sticky top-0 z-50 bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none transition-all duration-200">
+<div class="flex justify-between items-center h-16 px-margin-desktop max-w-[1440px] mx-auto">
+<!-- Brand -->
+<a class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed flex items-center gap-sm hover:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined icon-fill">memory</span>
+                NicaSpot
+            </a>
+<!-- Navigation Links (Desktop) -->
+<nav class="hidden md:flex gap-gutter items-center">
+<!-- No active item determined for landing page default state -->
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200 active:opacity-80" href="#">Catalog</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200 active:opacity-80" href="#">Featured</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200 active:opacity-80" href="#">About Us</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200 active:opacity-80" href="#">Contact</a>
+</nav>
+<!-- Trailing Action -->
+<div class="flex items-center gap-sm">
+<button class="hidden md:flex items-center justify-center min-h-[40px] px-lg rounded-full border-2 border-primary text-primary font-label-md text-label-md hover:bg-primary/5 transition-colors duration-200">
+                    Sign In
+                </button>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden p-sm text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-grow">
+<!-- Hero Section (High-Tech Slider feel with dark aesthetic via inverse-surface) -->
+<section class="relative w-full h-[600px] bg-inverse-surface overflow-hidden flex items-center justify-center">
+<!-- Background Image -->
+<div class="absolute inset-0 bg-cover bg-center opacity-40 mix-blend-luminosity" data-alt="A cinematic, ultra-high-definition view of a futuristic tech workspace in an expansive, dark modern studio. Glowing blue neon accents reflect off sleek glass surfaces and high-end metallic gadgets arranged meticulously on a pristine desk. The lighting is moody and dramatic, utilizing a striking contrast between deep shadows and vibrant cool-toned technological illumination, evoking a sense of cutting-edge innovation and premium quality." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC2s7YB43rSIejpbgg1Jl6n4_haKgkE6egBS_vl7ffm6tNwQAxcDCEhRqvRvMxdohSNfYx1sgRtkiYmzWby53plP0nE_LjDrWPx4sjWBRrzuXJEroftPueN6DVdW876CLxmJPdavMnJzXYvi6ziO83kxinmDTCjRizd7zPEJp0m4A3FBG77eO3oZmwz-4PAZYdFxUom4cUT4HXRfBb_-gI6lHrkAL_rx8vg_MScOSzL6O0ZMbhWIAJOfA')"></div>
+<!-- Overlay Gradient for legibility -->
+<div class="absolute inset-0 bg-gradient-to-b from-inverse-surface/80 to-inverse-surface"></div>
+<div class="relative z-10 text-center max-w-[800px] px-margin-mobile md:px-margin-desktop">
+<span class="inline-block py-xs px-sm rounded-full bg-primary-container/20 border border-primary/30 text-primary-fixed font-label-sm text-label-sm mb-lg backdrop-blur-sm">
+                    Next-Gen Tech Has Arrived
+                </span>
+<h1 class="font-headline-xl text-headline-lg-mobile md:text-headline-xl text-on-tertiary mb-md text-glow-primary tracking-tight">
+                    Experience the Future of Gadgets
+                </h1>
+<p class="font-body-lg text-body-lg text-inverse-on-surface mb-xl opacity-90">
+                    Discover premium devices designed to elevate your daily workflow and redefine your digital lifestyle.
+                </p>
+<div class="flex flex-col sm:flex-row justify-center gap-md">
+<button class="min-h-[40px] px-xl rounded-full bg-primary text-on-primary font-label-md text-label-md hover:bg-on-primary-fixed-variant transition-colors shadow-md hover:shadow-lg hover:-translate-y-0.5 duration-200">
+                        Shop Now
+                    </button>
+<button class="min-h-[40px] px-xl rounded-full border-2 border-primary-fixed text-primary-fixed font-label-md text-label-md hover:bg-primary-fixed/10 transition-colors duration-200">
+                        View Specs
+                    </button>
+</div>
+</div>
+<!-- Slider Indicators (Visual only) -->
+<div class="absolute bottom-lg left-1/2 -translate-x-1/2 flex gap-sm">
+<div class="w-8 h-1 rounded-full bg-primary"></div>
+<div class="w-2 h-1 rounded-full bg-outline-variant/50"></div>
+<div class="w-2 h-1 rounded-full bg-outline-variant/50"></div>
+</div>
+</section>
+<!-- Innovation First Section -->
+<section class="py-xxl px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto">
+<div class="grid md:grid-cols-2 gap-xl items-center">
+<div class="order-2 md:order-1 relative group rounded-2xl overflow-hidden shadow-sm">
+<img class="w-full h-[400px] object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A sleek, close-up product shot of a high-end conceptual smartwatch hovering slightly above a minimalist white pedestal. The device features premium brushed titanium finishes and a vibrant edge-to-edge display showing intricate data visualizations. The background is a soft, pristine light studio setting (Light Mode aesthetic) with subtle volumetric lighting highlighting the device's flawless manufacturing and modern corporate styling." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcQV8qID4Bbz1CcJ5Xn4ZpZDF1j2ZhdLAYdQ4a9F-NHiGqtQFhwGIQ4_yxUSNA5glKrGBI7STMgwV5sWgnddj60xzg1t3CcAIt0avEbv3lZO6B88-5MCCA71N7g_A7aAubIs3bccQ-sRZ5DvTVNjz3bpqNtHAnEDY7Kk_lkbACeXnfWPgootxx_2GPcvZLtOgo7CXAWIU3jTk_oz4iqFTvKEUz0WpcriUMCO_sn35_abuvFILwppxW0Q"/>
+</div>
+<div class="order-1 md:order-2 flex flex-col justify-center">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-sm">
+                        Innovation First
+                    </h2>
+<div class="w-16 h-1 bg-primary rounded-full mb-md"></div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg leading-relaxed">
+                        At NicaSpot, we believe technology should seamlessly integrate into your life, enhancing every moment without adding friction. Our curated selection of premium electronics is rigorously tested for performance, durability, and aesthetic excellence. We don't just sell gadgets; we provide the tools that empower your modern lifestyle.
+                    </p>
+<ul class="space-y-sm mb-lg">
+<li class="flex items-center gap-sm font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+                            Curated Premium Selection
+                        </li>
+<li class="flex items-center gap-sm font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+                            Rigorous Quality Testing
+                        </li>
+<li class="flex items-center gap-sm font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+                            Dedicated Support Team
+                        </li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Sleek Product Carousel -->
+<section class="py-xxl bg-surface-container-low">
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop mb-lg flex justify-between items-end">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Featured Arrivals</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">The latest additions to our premium collection.</p>
+</div>
+<div class="hidden sm:flex gap-sm">
+<button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Horizontal scroll container -->
+<div class="flex overflow-x-auto gap-gutter px-margin-mobile md:px-margin-desktop pb-lg hide-scrollbar snap-x snap-mandatory">
+<!-- Carousel Card 1 -->
+<article class="min-w-[280px] sm:min-w-[320px] bg-surface-container-lowest rounded-xl p-lg shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 group cursor-pointer snap-start border border-outline-variant/30 flex flex-col">
+<div class="relative w-full h-48 rounded-lg overflow-hidden mb-md bg-surface-container flex items-center justify-center">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A pair of ultra-modern true wireless earbuds resting gracefully inside their matte white charging case. The product sits against a clean, soft-blue (NicaSpot brand accent) gradient background. The lighting is soft and studio-quality, creating a high-key, pristine look that emphasizes the smooth curves and premium build quality of the audio equipment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-lfIbZkrVZC-EU2sPpr4VxamTYTsVpLfPIAiTEd6itl2__YsYkOfTKFbIaB0jylnsY2UpDtqmCytcefT0KGCnrdaILVbpRtddYlFwjMRAHvlQKax690u3I3daxrG7aMxYCLermybOZQnnUOzwlNqAZZnVg4OUh1J4uhJVr6TbYzwNbgEVu_MqF_-tFe9phQAtXrE9OhaBGDGviNrApwhG_NKFlPRz8quKTbxvVQBSr2gcX09KOpbtLw"/>
+<span class="absolute top-sm right-sm bg-tertiary-container/10 text-tertiary-container font-label-sm text-label-sm px-2 py-1 rounded-md backdrop-blur-md">New</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs group-hover:text-primary transition-colors">AuraBuds Pro</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-md flex-grow">Immersive spatial audio with active noise cancellation and a refined ergonomic fit.</p>
+<div class="flex justify-between items-center mt-auto">
+<span class="font-label-md text-label-md text-on-surface font-bold">$199.00</span>
+<button class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+</button>
+</div>
+</article>
+<!-- Carousel Card 2 -->
+<article class="min-w-[280px] sm:min-w-[320px] bg-surface-container-lowest rounded-xl p-lg shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 group cursor-pointer snap-start border border-outline-variant/30 flex flex-col">
+<div class="relative w-full h-48 rounded-lg overflow-hidden mb-md bg-surface-container flex items-center justify-center">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A minimalist mechanical keyboard with a low-profile aluminum chassis and perfectly spaced white keycaps. It sits on a pristine, light-grey desk surface alongside a sleek wireless mouse. The environment is well-lit with natural, soft sunlight casting gentle shadows, establishing a productive, modern corporate aesthetic focused on high-performance peripherals." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRTleD6cNiXdlONA3e3zSFFfecmIauQEaEjnxwIHnhIK0vD4h6g2Ls-k9oyr2oSabM8ODOC81Aaey8ROGX7EcTJekGh0-8zuMlowRKED3SrwAD897NnMpGoIFOTjBo0wwtMTCSfVolgc8DycbqLwB--QNsj2Dnox9GOQdZNDoxEfC49cZfc0Za8c985hn5L4xffZWAvP8NXdBqqSD0MWcET7giwJ_sjPikStQfSDyeHl4hfnqBASNkHw"/>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs group-hover:text-primary transition-colors">Tactile Type 2</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-md flex-grow">Low-profile mechanical switches designed for ultimate precision and comfort.</p>
+<div class="flex justify-between items-center mt-auto">
+<span class="font-label-md text-label-md text-on-surface font-bold">$145.00</span>
+<button class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+</button>
+</div>
+</article>
+<!-- Carousel Card 3 -->
+<article class="min-w-[280px] sm:min-w-[320px] bg-surface-container-lowest rounded-xl p-lg shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 group cursor-pointer snap-start border border-outline-variant/30 flex flex-col">
+<div class="relative w-full h-48 rounded-lg overflow-hidden mb-md bg-surface-container flex items-center justify-center">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A premium smart home hub device shaped like a sleek, geometric cylinder in matte black, placed on a contemporary light wood surface. The background is out of focus, showing elements of a clean, bright modern living room. A subtle glowing blue light ring around the base indicates the device is active, complementing the corporate NicaSpot color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7XkLYIxX8g1vXvmCER_0CFtnOvx8IjXvIwg4vWF-C5YzdHGVIs0Gj1VBxMg1eS2ZXQvD0qEbRgMnlDPJgsHGvyZadKNNX_tZT7VBerQrr-mRetHY6FDzqso67RZIRiqHq4vHaGzUiz-zTY2uz6GR2fkPf6wSYiE1EpuH5SkWDnSnLc
+<truncated 231138 bytes>
+
+NOTE: The output was truncated because it was too long. Use a more targeted query or a smaller range to get the information you need.

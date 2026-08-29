@@ -1,0 +1,387 @@
+import React from 'react';
+import { useNode, useEditor } from '@craftjs/core';
+import Slider from 'react-slick';
+import { FiImage } from 'react-icons/fi';
+import { ImageInputPicker } from '../../media/ImageInputPicker';
+import { useDevice } from '../../../context/DeviceContext';
+import { getResponsiveValue, setResponsiveProp } from '../../../utils/responsiveProps';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
+
+export const CarouselSettings = ({ activeTab }) => {
+  const { 
+    images, 
+    dots, 
+    infinite, 
+    speed, 
+    slidesToShow, 
+    slidesToScroll, 
+    autoplay, 
+    autoplaySpeed,
+    margin, marginTop, marginRight, marginBottom, marginLeft,
+    paddingTop, paddingRight, paddingBottom, paddingLeft,
+    imageHeight, objectPosition,
+    borderRadius,
+    actions: { setProp } 
+  } = useNode(node => ({
+    images: node.data.props.images,
+    dots: node.data.props.dots,
+    infinite: node.data.props.infinite,
+    speed: node.data.props.speed,
+    slidesToShow: node.data.props.slidesToShow,
+    slidesToScroll: node.data.props.slidesToScroll,
+    autoplay: node.data.props.autoplay,
+    autoplaySpeed: node.data.props.autoplaySpeed,
+    margin: node.data.props.margin,
+    marginTop: node.data.props.marginTop,
+    marginRight: node.data.props.marginRight,
+    marginBottom: node.data.props.marginBottom,
+    marginLeft: node.data.props.marginLeft,
+    paddingTop: node.data.props.paddingTop,
+    paddingRight: node.data.props.paddingRight,
+    paddingBottom: node.data.props.paddingBottom,
+    paddingLeft: node.data.props.paddingLeft,
+    imageHeight: node.data.props.imageHeight,
+    objectPosition: node.data.props.objectPosition,
+    borderRadius: node.data.props.borderRadius,
+  }));
+  const device = useDevice();
+
+  const addImage = () => {
+    setProp(props => {
+      props.images.push({ id: Date.now().toString(), url: 'https://placehold.co/800x400?text=Nueva+Imagen', alt: 'Nueva Imagen' });
+    });
+  };
+
+  const removeImage = (id) => {
+    setProp(props => {
+      props.images = props.images.filter(img => img.id !== id);
+    });
+  };
+
+  const updateImageUrl = (id, newUrl) => {
+    setProp(props => {
+      // Normalize array if it contains strings (legacy support)
+      props.images = props.images.map((img, idx) => {
+        if (typeof img === 'string') return { id: idx.toString(), url: img, alt: `Slide ${idx + 1}` };
+        return img;
+      });
+      const img = props.images.find(i => i.id === id);
+      if (img) img.url = newUrl;
+    });
+  };
+
+  if (activeTab === 'content') {
+    return (
+      <div className="space-y-4">
+        <div>
+          <label className="block text-xs font-bold text-gray-800 mb-2">Imágenes del Carrusel ({images?.length || 0})</label>
+          <div className="space-y-3 max-h-80 overflow-y-auto p-1 custom-scrollbar">
+            {images && images.map((img, index) => {
+              const imgObj = typeof img === 'string' ? { id: index.toString(), url: img } : img;
+              return (
+                <div key={imgObj.id} className="p-2.5 border border-gray-200 rounded-xl bg-gray-50/80 flex flex-col gap-2 relative">
+                  <ImageInputPicker 
+                    label={`Slide #${index + 1}`}
+                    value={imgObj.url}
+                    onChange={(url) => updateImageUrl(imgObj.id, url)}
+                    category="banner"
+                  />
+                  <button 
+                    type="button"
+                    onClick={() => removeImage(imgObj.id)}
+                    className="absolute top-2 right-2 text-red-500 bg-white hover:bg-red-50 p-1 rounded-md shadow-sm border border-red-100"
+                    title="Eliminar slide"
+                  >
+                    <svg stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" height="12" width="12" xmlns="http://www.w3.org/2000/svg"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                  </button>
+                </div>
+              );
+            })}
+            
+            <button 
+              type="button"
+              onClick={addImage}
+              className="w-full py-2 text-xs bg-blue-50 border border-blue-200 text-blue-700 font-bold rounded-xl hover:bg-blue-100 flex items-center justify-center gap-1.5 transition"
+            >
+              + Añadir Otra Imagen
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (activeTab === 'style') {
+    return (
+      <div className="space-y-4">
+        <div>
+          <label className="block text-xs font-medium text-gray-700 mb-1">Slides a mostrar</label>
+          <input 
+            type="number" min="1" max="6"
+            value={slidesToShow || 1} 
+            onChange={(e) => setProp(props => props.slidesToShow = parseInt(e.target.value))} 
+            className="w-full text-sm border-gray-300 rounded p-1.5 border outline-none focus:border-blue-500"
+          />
+        </div>
+        <div>
+          <label className="block text-xs font-medium text-gray-700 mb-1">Slides a deslizar</label>
+          <input 
+            type="number" min="1" max="6"
+            value={slidesToScroll || 1} 
+            onChange={(e) => setProp(props => props.slidesToScroll = parseInt(e.target.value))} 
+            className="w-full text-sm border-gray-300 rounded p-1.5 border outline-none focus:border-blue-500"
+          />
+        </div>
+        
+        <div className="pt-2">
+          <label className="block text-xs font-bold text-gray-800 mb-2">Comportamiento</label>
+          <div className="space-y-2 text-xs">
+            <label className="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" checked={dots} onChange={e => setProp(p => p.dots = e.target.checked)} className="rounded text-blue-600 focus:ring-blue-500" /> 
+              Mostrar Puntos de Navegación
+            </label>
+            <label className="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" checked={infinite} onChange={e => setProp(p => p.infinite = e.target.checked)} className="rounded text-blue-600 focus:ring-blue-500" /> 
+              Desplazamiento Infinito
+            </label>
+            <label className="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" checked={autoplay} onChange={e => setProp(p => p.autoplay = e.target.checked)} className="rounded text-blue-600 focus:ring-blue-500" /> 
+              Auto-reproducir
+            </label>
+          </div>
+        </div>
+        
+        {autoplay && (
+          <div>
+            <label className="block text-xs font-medium text-gray-700 mb-1">Velocidad de Auto-reproducción (ms)</label>
+            <input 
+              type="number" step="500"
+              value={autoplaySpeed || 3000} 
+              onChange={(e) => setProp(props => props.autoplaySpeed = parseInt(e.target.value))} 
+              className="w-full text-sm border-gray-300 rounded p-1.5 border outline-none focus:border-blue-500"
+            />
+          </div>
+        )}
+
+        <div>
+          <label className="block text-xs font-medium text-gray-700 mb-1">Velocidad de Transición (ms)</label>
+          <input 
+            type="number" step="100"
+            value={speed || 500} 
+            onChange={(e) => setProp(props => props.speed = parseInt(e.target.value))} 
+            className="w-full text-sm border-gray-300 rounded p-1.5 border outline-none focus:border-blue-500"
+          />
+        </div>
+
+        <div>
+          <label className="block text-xs font-medium text-gray-700 mb-1">Alto de Imagen (Fijo)</label>
+          <input 
+            type="text" 
+            value={getResponsiveValue(imageHeight, device) || ''} 
+            onChange={(e) => setResponsiveProp(setProp, 'imageHeight', device, e.target.value)} 
+            className="w-full text-sm border-gray-300 rounded p-1.5 border outline-none focus:border-blue-500"
+            placeholder="ej. 400px o 50vh"
+          />
+        </div>
+
+        <div>
+          <label className="block text-xs font-medium text-gray-700 mb-1">Posición de Imagen</label>
+          <select 
+            value={getResponsiveValue(objectPosition, device) || 'center'} 
+            onChange={(e) => setResponsiveProp(setProp, 'objectPosition', device, e.target.value)} 
+            className="w-full text-sm border-gray-300 rounded p-1.5 border bg-white outline-none focus:border-blue-500"
+          >
+            <option value="top">Arriba</option>
+            <option value="center">Centro</option>
+            <option value="bottom">Abajo</option>
+          </select>
+        </div>
+
+        <div>
+          <label className="block text-xs font-medium text-gray-700 mb-1">Bordes Redondeados</label>
+          <input 
+            type="text" 
+            value={getResponsiveValue(borderRadius, device) || ''} 
+            onChange={(e) => setResponsiveProp(setProp, 'borderRadius', device, e.target.value)} 
+            className="w-full text-sm border-gray-300 rounded p-1.5 border outline-none focus:border-blue-500"
+            placeholder="ej. 8px"
+          />
+        </div>
+      </div>
+    );
+  }
+
+  if (activeTab === 'advanced') {
+    const resMargin = getResponsiveValue(margin, device);
+    const fallMTop = resMargin ? resMargin.split(' ')[0] : '0';
+    return (
+      <div className="space-y-6">
+        <div>
+          <h4 className="font-bold text-xs text-gray-800 mb-2">Margen (Exterior)</h4>
+          <div className="grid grid-cols-2 gap-2">
+            <div>
+              <label className="block text-[10px] text-gray-500">Arriba</label>
+              <input type="text" value={getResponsiveValue(marginTop, device) ?? fallMTop} onChange={(e) => setResponsiveProp(setProp, 'marginTop', device, e.target.value)} className="w-full text-xs border-gray-300 rounded p-1 border"/>
+            </div>
+            <div>
+              <label className="block text-[10px] text-gray-500">Abajo</label>
+              <input type="text" value={getResponsiveValue(marginBottom, device) ?? '20px'} onChange={(e) => setResponsiveProp(setProp, 'marginBottom', device, e.target.value)} className="w-full text-xs border-gray-300 rounded p-1 border"/>
+            </div>
+            <div>
+              <label className="block text-[10px] text-gray-500">Izquierda</label>
+              <input type="text" value={getResponsiveValue(marginLeft, device) ?? '0'} onChange={(e) => setResponsiveProp(setProp, 'marginLeft', device, e.target.value)} className="w-full text-xs border-gray-300 rounded p-1 border"/>
+            </div>
+            <div>
+              <label className="block text-[10px] text-gray-500">Derecha</label>
+              <input type="text" value={getResponsiveValue(marginRight, device) ?? '0'} onChange={(e) => setResponsiveProp(setProp, 'marginRight', device, e.target.value)} className="w-full text-xs border-gray-300 rounded p-1 border"/>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h4 className="font-bold text-xs text-gray-800 mb-2">Padding (Interior)</h4>
+          <div className="grid grid-cols-2 gap-2">
+            <div>
+              <label className="block text-[10px] text-gray-500">Arriba</label>
+              <input type="text" value={getResponsiveValue(paddingTop, device) ?? '0'} onChange={(e) => setResponsiveProp(setProp, 'paddingTop', device, e.target.value)} className="w-full text-xs border-gray-300 rounded p-1 border"/>
+            </div>
+            <div>
+              <label className="block text-[10px] text-gray-500">Abajo</label>
+              <input type="text" value={getResponsiveValue(paddingBottom, device) ?? '0'} onChange={(e) => setResponsiveProp(setProp, 'paddingBottom', device, e.target.value)} className="w-full text-xs border-gray-300 rounded p-1 border"/>
+            </div>
+            <div>
+              <label className="block text-[10px] text-gray-500">Izquierda</label>
+              <input type="text" value={getResponsiveValue(paddingLeft, device) ?? '0'} onChange={(e) => setResponsiveProp(setProp, 'paddingLeft', device, e.target.value)} className="w-full text-xs border-gray-300 rounded p-1 border"/>
+            </div>
+            <div>
+              <label className="block text-[10px] text-gray-500">Derecha</label>
+              <input type="text" value={getResponsiveValue(paddingRight, device) ?? '0'} onChange={(e) => setResponsiveProp(setProp, 'paddingRight', device, e.target.value)} className="w-full text-xs border-gray-300 rounded p-1 border"/>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return null;
+};
+
+export const CarouselComponent = ({ 
+  images, dots, infinite, speed, slidesToShow, slidesToScroll, autoplay, autoplaySpeed, 
+  margin, marginTop, marginRight, marginBottom, marginLeft,
+  paddingTop, paddingRight, paddingBottom, paddingLeft,
+  imageHeight, objectPosition, borderRadius 
+}) => {
+  const device = useDevice();
+  const { connectors: { connect, drag }, hasSelectedNode } = useNode((node) => ({
+    hasSelectedNode: node.events.selected,
+  }));
+  const { enabled } = useEditor((state) => ({ enabled: state.options.enabled }));
+
+  const settings = {
+    dots,
+    infinite,
+    speed,
+    slidesToShow,
+    slidesToScroll,
+    autoplay,
+    autoplaySpeed,
+    arrows: true
+  };
+
+  const currentMarginTop = getResponsiveValue(marginTop, device);
+  const currentMarginRight = getResponsiveValue(marginRight, device) || '0';
+  const currentMarginBottom = getResponsiveValue(marginBottom, device) || '0';
+  const currentMarginLeft = getResponsiveValue(marginLeft, device) || '0';
+  const legacyMargin = getResponsiveValue(margin, device) || '0 0 20px 0';
+  
+  const computedMargin = currentMarginTop !== undefined 
+    ? `${currentMarginTop} ${currentMarginRight} ${currentMarginBottom} ${currentMarginLeft}` 
+    : legacyMargin;
+    
+  const computedPadding = `${getResponsiveValue(paddingTop, device) || '0'} ${getResponsiveValue(paddingRight, device) || '0'} ${getResponsiveValue(paddingBottom, device) || '0'} ${getResponsiveValue(paddingLeft, device) || '0'}`;
+  
+  const currentBorderRadius = getResponsiveValue(borderRadius, device);
+  const currentImageHeight = getResponsiveValue(imageHeight, device);
+  const currentObjectPosition = getResponsiveValue(objectPosition, device) || 'center';
+
+  return (
+    <div 
+      ref={(ref) => connect(drag(ref))}
+      style={{ margin: computedMargin, padding: computedPadding, borderRadius: currentBorderRadius, overflow: 'hidden' }}
+      className={`relative w-full min-w-0 block transition-all duration-200 ${hasSelectedNode ? 'ring-2 ring-blue-500 ring-inset z-10' : 'hover:ring-1 hover:ring-blue-300'}`}
+    >
+      {images && images.length > 0 ? (
+        <div className="w-full block min-w-0" style={{ borderRadius: currentBorderRadius, overflow: 'hidden' }}>
+          <Slider {...settings} className="w-full">
+            {images.map((img, index) => {
+              const url = typeof img === 'string' ? img : img.url;
+              const alt = typeof img === 'string' ? `Slide ${index + 1}` : img.alt;
+              const id = typeof img === 'string' ? index : img.id;
+              
+              return (
+                <div key={id} className="outline-none w-full">
+                  <img 
+                    src={url} 
+                    alt={alt} 
+                    className="w-full object-cover" 
+                    style={{ 
+                      borderRadius: currentBorderRadius, 
+                      display: 'block', 
+                      height: currentImageHeight && currentImageHeight !== 'auto' ? currentImageHeight : 'auto',
+                      objectPosition: currentObjectPosition
+                    }}
+                  />
+                </div>
+              );
+            })}
+          </Slider>
+        </div>
+      ) : (
+        <div className="bg-gray-100 flex flex-col items-center justify-center text-gray-400 min-h-[250px] w-full" style={{ borderRadius: currentBorderRadius }}>
+          <FiImage size={48} className="mb-2 text-gray-300" />
+          <p className="text-sm">Añade imágenes al Carrusel</p>
+        </div>
+      )}
+      
+      {/* Overlay to allow dragging over the slider in edit mode */}
+      {enabled && (
+        <div className="absolute inset-0 z-10 cursor-move"></div>
+      )}
+    </div>
+  );
+};
+
+CarouselComponent.craft = {
+  displayName: 'Carrusel',
+  props: {
+    images: [
+      { id: '1', url: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80', alt: 'Slide 1' },
+      { id: '2', url: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80', alt: 'Slide 2' },
+      { id: '3', url: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=800&q=80', alt: 'Slide 3' }
+    ],
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 3000,
+    margin: { desktop: '0 0 20px 0', tablet: '0 0 20px 0', mobile: '0 0 20px 0' },
+    marginTop: { desktop: '0', tablet: '0', mobile: '0' },
+    marginBottom: { desktop: '20px', tablet: '20px', mobile: '20px' },
+    marginLeft: { desktop: '0', tablet: '0', mobile: '0' },
+    marginRight: { desktop: '0', tablet: '0', mobile: '0' },
+    paddingTop: { desktop: '0', tablet: '0', mobile: '0' },
+    paddingBottom: { desktop: '0', tablet: '0', mobile: '0' },
+    paddingLeft: { desktop: '0', tablet: '0', mobile: '0' },
+    paddingRight: { desktop: '0', tablet: '0', mobile: '0' },
+    imageHeight: { desktop: 'auto', tablet: 'auto', mobile: 'auto' },
+    objectPosition: { desktop: 'center', tablet: 'center', mobile: 'center' },
+    borderRadius: { desktop: '8px', tablet: '8px', mobile: '8px' }
+  },
+  related: {
+    settings: CarouselSettings
+  }
+};

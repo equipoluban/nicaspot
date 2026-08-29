@@ -1,0 +1,10 @@
+node_modules
+dist
+build
+.git
+backend_node
+backend
+ui-debug.log
+yarn-error.log
+.firebase
+.firebaserc

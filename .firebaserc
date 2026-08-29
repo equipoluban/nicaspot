@@ -1,0 +1,9 @@
+{
+  "projects": {
+    "default": "nicaspot1",
+    "directory": "nicaspot1"
+  },
+  "targets": {},
+  "etags": {},
+  "dataconnectEmulatorConfig": {}
+}
