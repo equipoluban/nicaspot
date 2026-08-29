@@ -10,7 +10,7 @@ CREATE TABLE `users` (
   `email` VARCHAR(150) NOT NULL UNIQUE,
   `password_hash` VARCHAR(255) NOT NULL,
   `phone` VARCHAR(50) DEFAULT NULL,
-  `role` ENUM('admin', 'user', 'customer') DEFAULT 'customer',
+  `role` ENUM('admin', 'user', 'auditor', 'customer') DEFAULT 'customer', -- admin: control total | user: dueño de negocio | auditor: solo lectura
   `status` ENUM('active', 'suspended') DEFAULT 'active',
   `profile_image_url` VARCHAR(255) DEFAULT NULL,
   `subscription` JSON DEFAULT NULL,
@@ -181,10 +181,19 @@ CREATE TABLE `blog_posts` (
 --  con bcrypt generico aproximado, cambiar en producción)
 -- ==========================================
 
-INSERT INTO `users` (`name`, `email`, `password_hash`, `role`) 
+INSERT INTO `users` (`name`, `email`, `password_hash`, `role`)
 VALUES (
-  'Administrador Principal', 
-  'admin@nicaspot.com', 
+  'Administrador Principal',
+  'admin@nicaspot.com',
   '$2y$10$wT5dYj0y0y2yN//Z.z1cR.q9yE3KofS/TIs.9ApeM0F1z6sX0S0/S', -- Equivale a 'admin123' aprox, o usa password_hash() en php
   'admin'
+);
+
+-- Usuario Auditor de ejemplo (acceso de solo lectura a paneles administrativos y logs)
+INSERT INTO `users` (`name`, `email`, `password_hash`, `role`)
+VALUES (
+  'Auditor',
+  'auditor@nicaspot.com',
+  '$2y$10$wT5dYj0y0y2yN//Z.z1cR.q9yE3KofS/TIs.9ApeM0F1z6sX0S0/S', -- misma contraseña de ejemplo; cambiar en producción
+  'auditor'
 );

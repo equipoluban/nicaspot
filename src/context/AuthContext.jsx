@@ -1,9 +1,10 @@
 import { createContext, useState, useContext, useEffect } from 'react';
-import Swal from "sweetalert2"; 
-import { apiFetch } from '../services/api'; 
+import Swal from "sweetalert2";
+import { apiFetch } from '../services/api';
 import { clearCache } from '../utils/apiCache';
 import { auth } from '../services/firebase';
 import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
+import { roleCan, isAdminLevel, isReadOnly } from '../config/roles';
 
 const AuthContext = createContext();
 
@@ -181,6 +182,12 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  // --- Helpers de rol / permisos ---
+  const hasRole = (...roles) => !!user && roles.flat().includes(user.role);
+  const can = (permission) => !!user && roleCan(user.role, permission);
+  const isAdmin = isAdminLevel(user?.role);
+  const isAuditor = isReadOnly(user?.role);
+
   // Función de logout
   const logout = async () => {
     try {
@@ -195,7 +202,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, setUser, login, register, googleLogin, logout, loading, sidebarShow, setSidebarShow, isUserMenuOpen, setIsUserMenuOpen, isMobile, setIsMobile, checkAuthStatus }}>
+    <AuthContext.Provider value={{ user, setUser, login, register, googleLogin, logout, loading, sidebarShow, setSidebarShow, isUserMenuOpen, setIsUserMenuOpen, isMobile, setIsMobile, checkAuthStatus, hasRole, can, isAdmin, isAuditor }}>
       {!loading && children}
     </AuthContext.Provider>
   );

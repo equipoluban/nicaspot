@@ -6,15 +6,27 @@ const { verifyToken } = require('../middleware/auth.middleware');
 const { queueEmail } = require('../services/queue.service');
 const { invalidateByPrefix } = require('../config/cache');
 
-// Middleware para verificar que sea superadmin
+// Middleware para verificar que sea superadmin.
+// El rol `auditor` obtiene acceso de SOLO LECTURA (métodos GET/HEAD) a todo el panel.
 const verifySuperAdmin = async (req, res, next) => {
     try {
         const userId = req.user.user_id;
         const [users] = await pool.execute('SELECT role FROM users WHERE id = ?', [userId]);
-        if (!users.length || (users[0].role !== 'superadmin' && users[0].role !== 'admin')) {
-            return res.status(403).json({ success: false, message: 'Acceso denegado. Se requiere nivel de superadmin.' });
+        const role = users.length ? users[0].role : null;
+
+        if (role === 'superadmin' || role === 'admin') {
+            return next();
         }
-        next();
+
+        if (role === 'auditor' && (req.method === 'GET' || req.method === 'HEAD')) {
+            return next();
+        }
+
+        if (role === 'auditor') {
+            return res.status(403).json({ success: false, message: 'El rol Auditor tiene acceso de solo lectura. No puede modificar datos.' });
+        }
+
+        return res.status(403).json({ success: false, message: 'Acceso denegado. Se requiere nivel de superadmin.' });
     } catch (error) {
         console.error(error);
         res.status(500).json({ success: false, message: 'Error de servidor' });

@@ -1,5 +1,6 @@
 const jwt = require('jsonwebtoken');
 const { isTokenBlacklisted } = require('../services/session.service');
+const { isAdminLevel, isReadOnly } = require('../config/roles');
 
 const verifyToken = async (req, res, next) => {
     let token = req.cookies?.token || req.headers['authorization'];
@@ -41,4 +42,46 @@ const verifyAdmin = (req, res, next) => {
     }
 };
 
-module.exports = { verifyToken, verifyAdmin };
+/**
+ * Factory: exige que el rol del usuario esté dentro de la lista permitida.
+ *   router.get('/list', verifyRole(['admin', 'auditor']), ctrl.list)
+ */
+const verifyRole = (allowedRoles = []) => (req, res, next) => {
+    if (req.user && allowedRoles.includes(req.user.role)) {
+        return next();
+    }
+    return res.status(403).json({
+        success: false,
+        message: `Permisos insuficientes. Se requiere uno de los roles: ${allowedRoles.join(', ')}.`,
+        data: null,
+    });
+};
+
+/**
+ * Zona administrativa con Auditor de solo lectura:
+ *   - roles admin/superadmin: acceso total.
+ *   - rol auditor: solo métodos de lectura (GET / HEAD).
+ *   - resto: 403.
+ */
+const verifyAdminOrAuditorReadOnly = (req, res, next) => {
+    const role = req.user?.role;
+
+    if (isAdminLevel(role)) {
+        return next();
+    }
+
+    if (isReadOnly(role)) {
+        if (req.method === 'GET' || req.method === 'HEAD') {
+            return next();
+        }
+        return res.status(403).json({
+            success: false,
+            message: 'El rol Auditor tiene acceso de solo lectura. No puede modificar datos.',
+            data: null,
+        });
+    }
+
+    return res.status(403).json({ success: false, message: 'Acceso denegado. Se requiere rol administrador o auditor.', data: null });
+};
+
+module.exports = { verifyToken, verifyAdmin, verifyRole, verifyAdminOrAuditorReadOnly };

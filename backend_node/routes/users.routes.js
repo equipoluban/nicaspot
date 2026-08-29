@@ -1,11 +1,12 @@
 const express = require('express');
 const router = express.Router();
 const usersController = require('../controllers/users.controller');
-const { verifyToken, verifyAdmin } = require('../middleware/auth.middleware');
+const { verifyToken, verifyAdmin, verifyRole } = require('../middleware/auth.middleware');
 
 router.use(verifyToken);
 
-router.get('/list', verifyAdmin, usersController.list);
+// El Auditor puede consultar el listado de usuarios (solo lectura); la escritura sigue siendo de Admin.
+router.get('/list', verifyRole(['admin', 'superadmin', 'auditor']), usersController.list);
 router.get('/me', usersController.me);
 
 router.post('/change-password', usersController.changePassword);

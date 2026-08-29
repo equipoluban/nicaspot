@@ -78,3 +78,15 @@ CREATE TABLE IF NOT EXISTS media (
   uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
+
+-- 6. Roles y Permisos (Admin / Usuario / Auditor)
+-- Se añade el rol `auditor` (solo lectura de paneles administrativos y logs).
+-- Se listan todos los valores conocidos para no perder datos existentes.
+ALTER TABLE users
+  MODIFY COLUMN role ENUM('superadmin', 'admin', 'user', 'auditor', 'customer') DEFAULT 'customer';
+
+-- Usuario Auditor de ejemplo (idempotente)
+INSERT INTO users (name, email, password_hash, role, status)
+SELECT 'Auditor', 'auditor@nicaspot.com',
+       '$2y$10$wT5dYj0y0y2yN//Z.z1cR.q9yE3KofS/TIs.9ApeM0F1z6sX0S0/S', 'auditor', 'active'
+WHERE NOT EXISTS (SELECT 1 FROM users WHERE email = 'auditor@nicaspot.com');

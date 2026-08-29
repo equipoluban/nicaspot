@@ -11,6 +11,7 @@ import { AuthProvider, useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
 import PrivateRoute from "../security/PrivateRoute";
 import PublicRoute from "../security/PublicRoute";
+import RoleRoute from "../security/RoleRoute";
 import Navbar from "../components/Navbar";
 import Sidebar from "../components/Sidebar";
 import Bottombar from "../components/Bottombar";
@@ -189,7 +190,7 @@ function AppRouterContent() {
             <Route path="/store" element={<StoreView />} />
             <Route path="/admin/products" element={<PrivateRoute><ProductManager /></PrivateRoute>} />
             <Route path="/catalogs/:catalogId/products/:productId" element={<ProductDetails />} />
-            <Route path="/users" element={<PrivateRoute><UserManagement /></PrivateRoute>} />
+            <Route path="/users" element={<RoleRoute allow={['admin', 'superadmin', 'auditor']}><UserManagement /></RoleRoute>} />
             <Route path="/products" element={<PrivateRoute><ProductManager /></PrivateRoute>} />
             <Route path="/catalog-stats" element={<PrivateRoute><CatalogStats /></PrivateRoute>} />
             <Route path="/settings" element={<PrivateRoute><SettingsPage /></PrivateRoute>} />
@@ -199,8 +200,8 @@ function AppRouterContent() {
             <Route path="/media/:catalogId" element={<PrivateRoute><MediaLibraryPage /></PrivateRoute>} />
             <Route path="/media" element={<PrivateRoute><MediaLibraryPage /></PrivateRoute>} />
             
-            {/* Rutas de SuperAdmin (Layout Aislado) */}
-            <Route path="/superadmin" element={<PrivateRoute><SuperAdminLayout /></PrivateRoute>}>
+            {/* Rutas de SuperAdmin (Layout Aislado). Auditor entra en modo solo lectura. */}
+            <Route path="/superadmin" element={<RoleRoute allow={['admin', 'superadmin', 'auditor']}><SuperAdminLayout /></RoleRoute>}>
                 <Route path="dashboard" element={<SuperAdminDashboard />} />
                 <Route path="tenants" element={<TenantManager />} />
                 <Route path="payment-settings" element={<PaymentSettings />} />
