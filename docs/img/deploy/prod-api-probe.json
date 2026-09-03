@@ -1,0 +1,14 @@
+{
+  "/api/public/products": {
+    "status": 200,
+    "body": "{\"success\":true,\"message\":\"\",\"data\":[]}"
+  },
+  "/api/auth/me": {
+    "status": 404,
+    "body": "{\"message\":\"Ruta no encontrada\"}"
+  },
+  "/api/public/resolve-domain?hostname=demo.nicaspotni.com": {
+    "status": 404,
+    "body": "{\"success\":false,\"message\":\"Catálogo no encontrado.\"}"
+  }
+}
