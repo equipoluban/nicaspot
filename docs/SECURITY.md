@@ -89,19 +89,3 @@ Matriz completa: [`ROLES.md`](ROLES.md).
 | TLS + WAF + mitigación DDoS | ✅ vía **Cloudflare** |
 | Secretos fuera del repo (`.env`, `.agents/mcp.json` en `.gitignore`) | ✅ |
 | `.gitattributes` para no corromper binarios | ✅ |
-| Cabeceras de seguridad (`helmet`: CSP, HSTS, `X-Frame-Options`, …) | ⚠️ **pendiente** — añadir `helmet` en `server.js` |
-| Validación por esquema (`zod`/`joi`) en el backend | ⚠️ pendiente |
-| 2FA (TOTP) | ⚠️ pendiente (ver §4) |
-| Auditoría de dependencias (`npm audit` en CI) | ⚠️ recomendado |
-
----
-
-## 6. Checklist de despliegue seguro
-
-- [ ] `JWT_SECRET` largo y aleatorio, distinto por entorno.
-- [ ] `NODE_ENV=production` (activa `secure` en cookies).
-- [ ] MySQL y Redis **no** expuestos a Internet (solo red interna / IP allowlist).
-- [ ] Cloudflare en modo *proxied*, SSL *Full (strict)*.
-- [ ] Backups automáticos de `nicaspot_db` y `registry_db`.
-- [ ] Revisar `error_logs` periódicamente.
-- [ ] Rotar credenciales de Firebase/SMTP/PayPal si estuvieron en un commit.
