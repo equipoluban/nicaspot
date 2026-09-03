@@ -3,7 +3,8 @@
 - **Motor:** MySQL 8.0 (InnoDB, `utf8mb4_unicode_ci`)
 - **Scripts fuente:** [`../backend/database.sql`](../backend/database.sql) (esquema base) y
   [`../backend/schema_updates.sql`](../backend/schema_updates.sql) (extensión del page builder).
-- **Normalización:** el modelo cumple **2FN** (ver notas al final).
+- **Normalización:** el modelo cumple **3FN** (ver notas al final).
+- **Imagen renderizada:** [`img/er-diagram.png`](img/er-diagram.png) · fuente Mermaid: [`uml/er-diagram.mmd`](uml/er-diagram.mmd)
 
 ---
 
@@ -233,7 +234,7 @@ erDiagram
 
 ---
 
-## Notas de normalización (2FN)
+## Notas de normalización (hasta 3FN)
 
 1. **1FN** — todas las columnas son atómicas. Los datos con estructura variable
    (carrito de un pedido, variables CSS de un tema, configuración de tienda) se aíslan en
@@ -246,7 +247,18 @@ erDiagram
      combinación completa (`catalog_id`, `product_id`), no de una parte.
    - `store_settings` es una extensión 1:1 de `users`; su PK es `user_id` y su único
      atributo (`settings`) depende de esa clave completa.
-3. **Datos de "invitado" en `orders`** — `customer_name`, `customer_phone` y
+3. **3FN** — no hay dependencias transitivas:
+   - Ningún atributo no clave depende de otro atributo no clave. Los datos que "pertenecen"
+     a otra entidad se referencian por FK, no se copian: un `product` guarda `catalog_id` y
+     `category_id`, no el nombre del catálogo ni el de la categoría.
+   - Las categorías se extraen a su propia tabla (`categories`) en lugar de repetir el
+     nombre de categoría como texto en cada producto.
+   - Los datos de contacto del negocio y su suscripción viven en `users` / `store_settings`,
+     no duplicados en cada `catalog`.
+   - `total_amount` en `orders` es un valor **calculado y congelado** en el momento de la
+     compra (precio histórico), no una dependencia transitiva de los precios actuales de
+     `products`; se documenta como dato transaccional, igual que el punto 4.
+4. **Datos de "invitado" en `orders`** — `customer_name`, `customer_phone` y
    `customer_address` se guardan en el pedido a propósito: representan el estado del cliente
    **en el momento de la compra** (dato histórico), no un atributo actual de `users`. Por eso
    no se consideran redundancia sino *snapshot* transaccional.

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1180" viewBox="0 0 1700 1180">
+<rect width="1700" height="1180" fill="#FFFFFF"/>
+<text x="40" y="46" font-family="Arial" font-size="26" font-weight="800" fill="#6B7A18">Diagrama de Casos de Uso — NicaSpot</text>
+<rect x="430" y="80" width="840" height="1040" rx="16" fill="#F7F6F0" stroke="#6B7A18" stroke-width="2.5"/>
+<text x="850" y="112" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#6B7A18">Sistema NicaSpot</text><ellipse cx="690" cy="170" rx="150" ry="28" fill="#fff" stroke="#6B7A18" stroke-width="2"/>
+  <text x="690" y="176" text-anchor="middle" font-family="Arial" font-size="16" fill="#1A1A1A">Registrarse / Iniciar sesión</text><ellipse cx="690" cy="260" rx="150" ry="28" fill="#fff" stroke="#6B7A18" stroke-width="2"/>
+  <text x="690" y="266" text-anchor="middle" font-family="Arial" font-size="16" fill="#1A1A1A">Crear catálogo</text><ellipse cx="690" cy="350" rx="160" ry="28" fill="#fff" stroke="#6B7A18" stroke-width="2"/>
+  <text x="690" y="356" text-anchor="middle" font-family="Arial" font-size="16" fill="#1A1A1A">Editar catálogo (editor visual)</text><ellipse cx="690" cy="440" rx="170" ry="28" fill="#fff" stroke="#6B7A18" stroke-width="2"/>
+  <text x="690" y="446" text-anchor="middle" font-family="Arial" font-size="16" fill="#1A1A1A">Gestionar productos y categorías</text><ellipse cx="690" cy="530" rx="150" ry="28" fill="#fff" stroke="#6B7A18" stroke-width="2"/>
+  <text x="690" y="536" text-anchor="middle" font-family="Arial" font-size="16" fill="#1A1A1A">Solicitar publicación</text><ellipse cx="690" cy="620" rx="150" ry="28" fill="#fff" stroke="#6B7A18" stroke-width="2"/>
+  <text x="690" y="626" text-anchor="middle" font-family="Arial" font-size="16" fill="#1A1A1A">Conectar dominio propio</text><ellipse cx="690" cy="710" rx="150" ry="28" fill="#fff" stroke="#6B7A18" stroke-width="2"/>
+  <text x="690" y="716" text-anchor="middle" font-family="Arial" font-size="16" fill="#1A1A1A">Ver y gestionar pedidos</text><ellipse cx="690" cy="800" rx="150" ry="28" fill="#fff" stroke="#6B7A18" stroke-width="2"/>
+  <text x="690" y="806" text-anchor="middle" font-family="Arial" font-size="16" fill="#1A1A1A">Gestionar suscripción</text><ellipse cx="690" cy="950" rx="150" ry="28" fill="#fff" stroke="#6B7A18" stroke-width="2"/>
+  <text x="690" y="956" text-anchor="middle" font-family="Arial" font-size="16" fill="#1A1A1A">Navegar tienda publicada</text><ellipse cx="690" cy="1040" rx="160" ry="28" fill="#fff" stroke="#6B7A18" stroke-width="2"/>
+  <text x="690" y="1046" text-anchor="middle" font-family="Arial" font-size="16" fill="#1A1A1A">Hacer pedido por WhatsApp</text><ellipse cx="1010" cy="210" rx="150" ry="28" fill="#fff" stroke="#6B7A18" stroke-width="2"/>
+  <text x="1010" y="216" text-anchor="middle" font-family="Arial" font-size="16" fill="#1A1A1A">Gestionar usuarios</text><ellipse cx="1010" cy="340" rx="160" ry="28" fill="#fff" stroke="#6B7A18" stroke-width="2"/>
+  <text x="1010" y="346" text-anchor="middle" font-family="Arial" font-size="16" fill="#1A1A1A">Revisar y aprobar catálogos</text><ellipse cx="1010" cy="470" rx="160" ry="28" fill="#fff" stroke="#6B7A18" stroke-width="2"/>
+  <text x="1010" y="476" text-anchor="middle" font-family="Arial" font-size="16" fill="#1A1A1A">Ver logs y métricas del sistema</text><ellipse cx="1010" cy="640" rx="160" ry="28" fill="#fff" stroke="#6B7A18" stroke-width="2"/>
+  <text x="1010" y="646" text-anchor="middle" font-family="Arial" font-size="16" fill="#1A1A1A">Consultar paneles (solo lectura)</text><line x1="850" y1="350" x2="520" y2="440" stroke="#666" stroke-width="1.6" stroke-dasharray="6 5"/><text x="690" y="389" text-anchor="middle" font-family="Arial" font-size="12" fill="#666">«include»</text><line x1="840" y1="530" x2="850" y2="340" stroke="#666" stroke-width="1.6" stroke-dasharray="6 5"/><text x="850" y="429" text-anchor="middle" font-family="Arial" font-size="12" fill="#666">«trigger»</text>
+  <g stroke="#1A1A1A" stroke-width="2.5" fill="none">
+    <circle cx="120" cy="120" r="16"/>
+    <line x1="120" y1="136" x2="120" y2="180"/>
+    <line x1="94" y1="152" x2="146" y2="152"/>
+    <line x1="120" y1="180" x2="98" y2="216"/>
+    <line x1="120" y1="180" x2="142" y2="216"/>
+  </g>
+  <text x="120" y="242" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#1A1A1A">Visitante</text>
+  <g stroke="#1A1A1A" stroke-width="2.5" fill="none">
+    <circle cx="120" cy="430" r="16"/>
+    <line x1="120" y1="446" x2="120" y2="490"/>
+    <line x1="94" y1="462" x2="146" y2="462"/>
+    <line x1="120" y1="490" x2="98" y2="526"/>
+    <line x1="120" y1="490" x2="142" y2="526"/>
+  </g>
+  <text x="120" y="552" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#1A1A1A">Usuario (Negocio)</text>
+  <g stroke="#1A1A1A" stroke-width="2.5" fill="none">
+    <circle cx="120" cy="900" r="16"/>
+    <line x1="120" y1="916" x2="120" y2="960"/>
+    <line x1="94" y1="932" x2="146" y2="932"/>
+    <line x1="120" y1="960" x2="98" y2="996"/>
+    <line x1="120" y1="960" x2="142" y2="996"/>
+  </g>
+  <text x="120" y="1022" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#1A1A1A">Cliente (comprador)</text>
+  <g stroke="#1A1A1A" stroke-width="2.5" fill="none">
+    <circle cx="1560" cy="210" r="16"/>
+    <line x1="1560" y1="226" x2="1560" y2="270"/>
+    <line x1="1534" y1="242" x2="1586" y2="242"/>
+    <line x1="1560" y1="270" x2="1538" y2="306"/>
+    <line x1="1560" y1="270" x2="1582" y2="306"/>
+  </g>
+  <text x="1560" y="332" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#1A1A1A">Administrador</text>
+  <g stroke="#1A1A1A" stroke-width="2.5" fill="none">
+    <circle cx="1560" cy="560" r="16"/>
+    <line x1="1560" y1="576" x2="1560" y2="620"/>
+    <line x1="1534" y1="592" x2="1586" y2="592"/>
+    <line x1="1560" y1="620" x2="1538" y2="656"/>
+    <line x1="1560" y1="620" x2="1582" y2="656"/>
+  </g>
+  <text x="1560" y="682" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#1A1A1A">Auditor</text><line x1="150" y1="160" x2="540" y2="170" stroke="#666" stroke-width="1.6" /><line x1="150" y1="160" x2="540" y2="950" stroke="#666" stroke-width="1.6" /><line x1="150" y1="160" x2="530" y2="1040" stroke="#666" stroke-width="1.6" /><line x1="150" y1="470" x2="540" y2="170" stroke="#666" stroke-width="1.6" /><line x1="150" y1="470" x2="540" y2="260" stroke="#666" stroke-width="1.6" /><line x1="150" y1="470" x2="530" y2="350" stroke="#666" stroke-width="1.6" /><line x1="150" y1="470" x2="520" y2="440" stroke="#666" stroke-width="1.6" /><line x1="150" y1="470" x2="540" y2="530" stroke="#666" stroke-width="1.6" /><line x1="150" y1="470" x2="540" y2="620" stroke="#666" stroke-width="1.6" /><line x1="150" y1="470" x2="540" y2="710" stroke="#666" stroke-width="1.6" /><line x1="150" y1="470" x2="540" y2="800" stroke="#666" stroke-width="1.6" /><line x1="150" y1="940" x2="540" y2="950" stroke="#666" stroke-width="1.6" /><line x1="150" y1="940" x2="530" y2="1040" stroke="#666" stroke-width="1.6" /><line x1="1530" y1="250" x2="1160" y2="210" stroke="#666" stroke-width="1.6" /><line x1="1530" y1="250" x2="1170" y2="340" stroke="#666" stroke-width="1.6" /><line x1="1530" y1="250" x2="1170" y2="470" stroke="#666" stroke-width="1.6" /><line x1="1530" y1="600" x2="1170" y2="640" stroke="#666" stroke-width="1.6" /><line x1="1530" y1="600" x2="1170" y2="470" stroke="#666" stroke-width="1.6" /><line x1="1530" y1="250" x2="150" y2="450" stroke="#666" stroke-width="1.6" stroke-dasharray="2 4"/><text x="820" y="1140" text-anchor="middle" font-family="Arial" font-size="13" fill="#666">Admin generaliza a Usuario (hereda sus casos de uso) · Auditor: acceso de solo lectura</text></svg>

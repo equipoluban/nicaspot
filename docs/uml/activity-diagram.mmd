@@ -1,0 +1,30 @@
+flowchart TD
+    start([Inicio]) --> reg{"¿Tiene cuenta?"}
+    reg -- No --> signup["Registrarse (correo o Google)"]
+    reg -- Sí --> login["Iniciar sesión"]
+    signup --> login
+    login --> auth{"¿Credenciales válidas?"}
+    auth -- No --> login
+    auth -- Sí --> dash["Panel: Mis Catálogos"]
+
+    dash --> create["Crear catálogo<br/>(nombre, logo, subdominio, WhatsApp)"]
+    create --> vform{"¿Formulario válido?"}
+    vform -- No --> create
+    vform -- Sí --> editor["Editor visual<br/>arrastrar bloques y productos"]
+
+    editor --> addprod["Agregar / editar productos y categorías"]
+    addprod --> save["Guardar cambios (crea nueva versión)"]
+    save --> more{"¿Seguir editando?"}
+    more -- Sí --> editor
+    more -- No --> request["Solicitar publicación"]
+
+    request --> review[["Revisión SuperAdmin"]]
+    review --> approved{"¿Aprobado?"}
+    approved -- No --> corr["Recibe comentarios de corrección"]
+    corr --> editor
+    approved -- Sí --> publish["Catálogo publicado<br/>en subdominio / dominio propio"]
+
+    publish --> share["Compartir enlace (IG / TikTok / WhatsApp)"]
+    share --> order["Cliente arma pedido (total calculado)"]
+    order --> wa["Pedido llega por WhatsApp"]
+    wa --> done([Fin])
