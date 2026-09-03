@@ -1,0 +1,117 @@
+classDiagram
+    direction LR
+
+    class BaseTenantModel {
+        <<abstract>>
+        #pool
+        #table: string
+        +execute(sql, params) Promise
+        +findById(id)
+        +findAll(filters)
+        +create(data)
+        +update(id, data)
+        +delete(id)
+    }
+
+    class UserModel {
+        +findByEmail(email)
+        +findByEmailWithPassword(email)
+        +register(name, email, hash, role, status, authProvider)
+        +updateAuthToken(id, token)
+        +updateProfileImage(id, url)
+        +clearDeletionSchedule(id)
+    }
+
+    class CatalogModel {
+        +listByUser(userId)
+        +getByUuid(uuid)
+        +getBySlug(slug)
+        +publish(id)
+        +unpublish(id)
+        +saveVersion(id, layout)
+    }
+
+    class ProductModel {
+        +listByCatalog(catalogId)
+        +adjustStock(id, delta)
+        +setStatus(id, status)
+    }
+
+    class AuthController {
+        +login(req, res)
+        +register(req, res)
+        +googleLogin(req, res)
+        +ssoLogin(req, res)
+        +logout(req, res)
+        +getMe(req, res)
+    }
+
+    class AuthMiddleware {
+        +verifyToken(req, res, next)
+        +verifyAdmin(req, res, next)
+        +verifyRole(roles) function
+        +verifyAdminOrAuditorReadOnly(req, res, next)
+    }
+
+    class SessionService {
+        +cacheUserSession(userId, data)
+        +isTokenBlacklisted(token) bool
+        +revokeToken(token)
+    }
+
+    class TenantManager {
+        +resolvePool(host)
+        +getRegistryPool()
+    }
+
+    class User {
+        +int id
+        +string name
+        +string email
+        +string password_hash
+        +Role role
+        +Status status
+        +json subscription
+    }
+
+    class Catalog {
+        +int id
+        +int user_id
+        +string uuid
+        +string slug
+        +string title
+        +CatalogStatus status
+        +json layout_data
+    }
+
+    class Product {
+        +int id
+        +int catalog_id
+        +int category_id
+        +string name
+        +decimal price
+        +ProductStatus status
+    }
+
+    class Order {
+        +int id
+        +int catalog_id
+        +int user_id
+        +OrderStatus status
+        +decimal total_amount
+        +json order_details
+    }
+
+    BaseTenantModel <|-- UserModel
+    BaseTenantModel <|-- CatalogModel
+    BaseTenantModel <|-- ProductModel
+
+    AuthController ..> UserModel : usa
+    AuthController ..> SessionService : usa
+    AuthMiddleware ..> SessionService : verifica blacklist
+    UserModel ..> TenantManager : obtiene pool
+
+    User "1" --> "0..*" Catalog : posee
+    Catalog "1" --> "0..*" Product : contiene
+    Catalog "1" --> "0..*" Order : genera
+    User "1" --> "0..*" Order : realiza

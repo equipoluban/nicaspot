@@ -1,0 +1,22 @@
+# Normalizar finales de línea de archivos de texto
+* text=auto eol=lf
+
+# Binarios: nunca aplicar conversión de EOL (evita corrupción como la de src/assets/logo-*.png)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary
+*.zip binary
+*.mp4 binary
+
+# Diagramas y scripts de shell siempre LF
+*.mmd text eol=lf
+*.svg text eol=lf
+*.sh text eol=lf
