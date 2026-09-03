@@ -5,8 +5,22 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- **Documentación técnica ampliada** (flujo de ramas + PRs + merge a `main`):
+  - `README.md`: arquitectura de producción, tablas completas de variables de entorno,
+    estructura modular y flujo de una petición autenticada.
+  - `docs/API.md`: referencia REST de todos los routers con ejemplos `curl`.
+  - `docs/uml/` + `docs/img/`: diagramas UML (casos de uso, actividades, clases) y ER,
+    con fuentes Mermaid/SVG e imágenes renderizadas.
+  - `docs/SECURITY.md`: validación, manejo de errores, protección de rutas/roles, sesión
+    (JWT httpOnly + blacklist Redis + expiración); 2FA y `helmet` marcados como pendientes.
+  - `docs/DEPLOYMENT.md` + `docker-compose.prod.yml`: despliegue en VPS con **2 contenedores
+    Docker** (frontend nginx + backend Node) tras Cloudflare, con evidencia verificable de
+    que `https://nicaspotni.com` está en producción.
+  - `.gitattributes`: los binarios ya no sufren conversión de EOL (causa de los
+    `src/assets/logo-*.png` corruptos).
 - README técnico completo: descripción, stack, arquitectura, instalación y ejecución.
-- `docs/DATABASE.md`: diagrama ER (Mermaid), diccionario de tablas y notas de 2FN.
+- `docs/DATABASE.md`: diagrama ER (Mermaid + imagen), diccionario de tablas y notas de
+  normalización **hasta 3FN**.
 - `docs/ROLES.md`: definición de los 3 roles (Admin, Usuario, Auditor) y matriz de permisos.
 - `docs/INSTALL.md`: guía de instalación y ejecución local paso a paso + solución de problemas.
 - Rol **Auditor** (`users.role`): acceso de solo lectura a paneles administrativos y logs.
