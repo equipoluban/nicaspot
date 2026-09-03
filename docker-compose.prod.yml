@@ -1,0 +1,53 @@
+# ==========================================================================
+# NicaSpot — despliegue de PRODUCCIÓN en un VPS con DOS contenedores.
+#
+#   nicaspot_frontend  -> nginx sirviendo el build de Vite (dist/) + proxy /api
+#   nicaspot_backend   -> Node/Express (API REST)
+#
+# MySQL y Redis se consumen como servicios gestionados (host externo) o como
+# contenedores aparte; sus credenciales llegan por variables de entorno / .env.
+# Cloudflare va por delante (TLS, CDN, WAF).
+#
+#   docker compose -f docker-compose.prod.yml up -d --build
+#   docker compose -f docker-compose.prod.yml ps
+# ==========================================================================
+
+services:
+  backend:
+    build:
+      context: ./backend_node
+      dockerfile: Dockerfile
+    image: nicaspot/backend:latest
+    container_name: nicaspot_backend
+    restart: unless-stopped
+    env_file:
+      - ./backend_node/.env          # PORT, DB_*, REGISTRY_DB_*, TEMPLATE_DB_*, JWT_SECRET,
+                                      # REDIS_URL, SMTP_*, FIREBASE_*  (NO se versiona)
+    environment:
+      NODE_ENV: production
+    expose:
+      - "5000"                        # solo dentro de la red de compose; no se publica al host
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5000/api/public/products').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    networks: [nicaspot]
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile          # build de Vite + nginx
+    image: nicaspot/frontend:latest
+    container_name: nicaspot_frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "80:80"                        # Cloudflare -> este puerto (o 443 si se termina TLS aquí)
+    networks: [nicaspot]
+
+networks:
+  nicaspot:
+    driver: bridge
