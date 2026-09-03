@@ -52,30 +52,46 @@ La matriz de permisos completa está en [`docs/ROLES.md`](docs/ROLES.md).
 - Integración **PayPal** para suscripciones
 
 ### Infraestructura
-- **Docker** / **docker-compose** (MySQL x3, Redis, backend, frontend)
-- **Firebase Hosting** / **Cloudflare Worker** para SEO
-- Existe también un backend PHP heredado en `backend/` (no activo; el backend vigente es `backend_node/`).
+- **Docker** — desarrollo con `docker-compose.yml` (MySQL x3 + Redis + backend + frontend);
+  producción con **2 contenedores** (`nicaspot_frontend` nginx + `nicaspot_backend` Node)
+  en un **VPS**, detrás de **Cloudflare** (CDN + TLS). Ver [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
+- **Firebase Storage** para imágenes · **Cloudflare Worker** para SEO.
+- Existe un backend PHP heredado en `backend/` (inactivo; el backend vigente es `backend_node/`).
 
 ---
 
 ## 3. Arquitectura
 
 ```
-Navegador
-   │
-   ▼
-Frontend React (Vite dev server :5173  →  build estático en prod)
-   │   fetch /api/*  (cookie JWT httpOnly)
-   ▼
-Backend Express (:5000)
-   ├─ MySQL  nicaspot_db        (datos de la aplicación)
-   ├─ MySQL  registry_db        (registro de tenants / dominios)
-   ├─ MySQL  tenant_template_db (esquema base para nuevos tenants)
-   └─ Redis                     (caché, sesiones, colas, rate limit)
+                         Cloudflare (CDN + TLS)
+                                  │
+Navegador ──────────────────────► │
+   │  fetch /api/*                ▼
+   │  (cookie JWT httpOnly)   VPS  ┌───────────────────────────────┐
+   ▼                              │  contenedor  nicaspot_frontend │  nginx sirve dist/ (SPA)
+Frontend React                    │  contenedor  nicaspot_backend  │  Node + Express (:5000)
+(Vite :5173 en dev  →             └──────────────┬────────────────┘
+ build estático en prod)                         │
+                                                 ▼
+                    ┌─────────────┬───────────────┬──────────────────┐
+                    │ MySQL       │ MySQL         │ MySQL            │  Redis
+                    │ nicaspot_db │ registry_db   │ tenant_template_ │  (caché, sesiones,
+                    │ (app)       │ (tenants/dom.)│ db (plantilla)   │   colas, rate limit)
+                    └─────────────┴───────────────┴──────────────────┘
 ```
 
-El modelo de datos (diagrama ER en 2FN) está documentado en
-[`docs/DATABASE.md`](docs/DATABASE.md).
+- **Capas del backend** (`backend_node/`): `routes/` (define endpoints y rate limiter) →
+  `middleware/` (`verifyToken`, `verifyRole`, `tenant.middleware`) → `controllers/`
+  (validación + lógica) → `models/` (acceso a datos; `BaseTenantModel` resuelve el *pool*
+  del tenant) → `services/` (Redis, colas de correo, PDF, tenant-manager).
+- **Multi‑tenant:** `registry_db` mapea dominios/subdominios → tenant; cada tenant usa su
+  propio esquema, clonado de `tenant_template_db`. `tenant.middleware` inyecta `req.tenant`.
+- **Sesión:** JWT firmado (`JWT_SECRET`) en cookie `httpOnly` + *blacklist* de tokens en
+  Redis para revocación inmediata en logout.
+
+Modelo de datos (ER hasta **3FN**), diccionario de tablas y diagramas UML:
+[`docs/DATABASE.md`](docs/DATABASE.md) · [`docs/uml/`](docs/uml/).
+Referencia de la API REST con ejemplos `curl`: [`docs/API.md`](docs/API.md).
 
 ---
 
@@ -106,21 +122,34 @@ cd backend_node && npm install && cd ..
 
 ### Variables de entorno
 
-**Frontend** — crear `.env` en la raíz (ver [`.env.example`](.env.example)):
+**Frontend** — `.env` en la raíz (plantilla: [`.env.example`](.env.example)):
 
-```env
-VITE_API_URL=/api
-VITE_FIREBASE_API_KEY=...
-VITE_FIREBASE_AUTH_DOMAIN=...
-VITE_FIREBASE_PROJECT_ID=...
-VITE_FIREBASE_STORAGE_BUCKET=...
-VITE_FIREBASE_MESSAGING_SENDER_ID=...
-VITE_FIREBASE_APP_ID=...
-```
+| Variable | Descripción |
+|----------|-------------|
+| `VITE_API_URL` | Base de la API. En dev `/api` (proxy de Vite → `:5000`). |
+| `VITE_FIREBASE_API_KEY` | Clave web del proyecto Firebase (Auth Google + Storage). |
+| `VITE_FIREBASE_AUTH_DOMAIN` | Dominio de autenticación de Firebase. |
+| `VITE_FIREBASE_PROJECT_ID` | ID del proyecto Firebase. |
+| `VITE_FIREBASE_STORAGE_BUCKET` | Bucket de Storage para imágenes. |
+| `VITE_FIREBASE_MESSAGING_SENDER_ID` | Sender ID de Firebase. |
+| `VITE_FIREBASE_APP_ID` | App ID de Firebase. |
 
-**Backend** — crear `backend_node/.env` a partir de
-[`backend_node/.env.example`](backend_node/.env.example) y ajustar `DB_*`, `JWT_SECRET`
-y `REDIS_*`.
+**Backend** — `backend_node/.env` (plantilla: [`backend_node/.env.example`](backend_node/.env.example)):
+
+| Variable | Descripción |
+|----------|-------------|
+| `PORT` | Puerto del servidor Express (por defecto `5000`). |
+| `NODE_ENV` | `development` / `production` (activa `secure` en cookies, etc.). |
+| `APP_URL` | URL pública del frontend (enlaces en correos, CORS). |
+| `DB_HOST` `DB_PORT` `DB_USER` `DB_PASSWORD` `DB_NAME` | Conexión a la BD de aplicación (`nicaspot_db`). |
+| `REGISTRY_DB_*` `TEMPLATE_DB_*` | (multi‑tenant) BD de registro y BD plantilla. |
+| `JWT_SECRET` | Cadena aleatoria larga para firmar el JWT. **Obligatoria.** |
+| `REDIS_URL` **o** `REDIS_HOST`/`REDIS_PORT`/`REDIS_PASSWORD`/`REDIS_DB` | Redis (caché, sesiones, rate limit, colas). Si no hay Redis, cae a modo memoria. |
+| `SMTP_HOST` `SMTP_PORT` `SMTP_SECURE` `SMTP_USER` `SMTP_PASS` `SMTP_FROM` | Correo transaccional (Nodemailer). |
+| `FIREBASE_API_KEY` … `FIREBASE_APP_ID` | Credenciales de Firebase Storage (subida de imágenes). |
+| `SERVER_IP` `SERVER_CNAME` | (opcional) datos que se muestran al usuario para configurar su dominio propio. |
+
+> Genera un `JWT_SECRET`: `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`
 
 ### Base de datos
 
@@ -173,28 +202,43 @@ La guía paso a paso detallada (con solución de problemas) está en
 
 ---
 
-## 7. Estructura del proyecto
+## 7. Estructura modular del proyecto
 
 ```
 .
-├── src/                  Frontend React
-│   ├── pages/            Vistas (catálogos, productos, pedidos, superadmin, …)
-│   ├── components/       UI y editor visual (components/editor/craft)
-│   ├── context/          AuthContext, CartContext, ThemeContext, …
-│   ├── security/         PrivateRoute, PublicRoute, RoleRoute
-│   ├── config/           roles.js (matriz de permisos del frontend)
-│   └── services/         api.js, firebase.js
-├── backend_node/         API Express
-│   ├── routes/           Definición de endpoints
-│   ├── controllers/      Lógica de negocio
-│   ├── models/           Acceso a datos (BaseTenantModel, UserModel, …)
-│   ├── middleware/        auth.middleware.js (verifyToken, verifyRole, …)
-│   └── config/           db.js, redis.js, roles.js
-├── backend/              Esquema SQL + backend PHP heredado
-├── functions/            Firebase Functions (sitemap, triggers)
-├── docs/                 README técnico ampliado, ER, roles, instalación
-└── docker-compose.yml
+├── src/                       Frontend React (SPA)
+│   ├── pages/                 Vistas por ruta (catálogos, productos, pedidos, superadmin/…)
+│   ├── components/            UI reutilizable
+│   │   └── editor/craft/      Bloques del editor visual (CraftJS): Text, Image, ProductGrid, …
+│   ├── context/               Estado global: AuthContext, CartContext, ThemeContext, TenantContext
+│   ├── routes/AppRouter.jsx   Definición de rutas y layouts
+│   ├── security/              Guardas de ruta: PrivateRoute, PublicRoute, RoleRoute
+│   ├── config/roles.js        Matriz de permisos del frontend (espejo del backend)
+│   └── services/              api.js (fetch + caché), firebase.js
+│
+├── backend_node/              API REST (Express) — capas:
+│   ├── server.js              Bootstrap: middlewares, montaje de routers, rate limiters, SPA fallback
+│   ├── routes/                1 archivo por recurso; define endpoints + middleware de la ruta
+│   ├── middleware/            auth.middleware (verifyToken/verifyRole/verifyAdminOrAuditorReadOnly),
+│   │                          tenant.middleware, rateLimiter, cacheMiddleware, subscriptionLimits
+│   ├── controllers/           Validación de entrada + lógica de negocio + forma de respuesta
+│   ├── models/                Acceso a datos. BaseTenantModel (abstracta) → UserModel, CatalogModel, …
+│   ├── services/              redis, queue.service (correos), pdf.service, tenant-manager, session.service
+│   ├── config/                db.js, redis.js, roles.js, cache.js, tenant-registry.js
+│   └── scripts/               init_registry.sql (esquema de la BD de registro)
+│
+├── backend/                   database.sql + schema_updates.sql (esquema MySQL) · backend PHP heredado (inactivo)
+├── functions/                 Firebase Functions (sitemap, triggers de catálogo)
+├── docs/                      Documentación (ver §9)
+├── docker-compose.yml         Stack de desarrollo (MySQL x3 + Redis + backend + frontend)
+├── Dockerfile                 Imagen del frontend (build Vite + nginx)
+└── backend_node/Dockerfile    Imagen del backend (Node)
 ```
+
+**Flujo de una petición autenticada:**
+`ruta` → `rate limiter` → `verifyToken` (JWT + blacklist Redis) → `verifyRole` (si aplica)
+→ `tenant.middleware` (resuelve `req.tenant`) → `controller` (valida body) → `model`
+(`req.tenant.pool`) → respuesta `{ success, message, data }`.
 
 ---
 
@@ -211,9 +255,42 @@ La guía paso a paso detallada (con solución de problemas) está en
 
 ---
 
-## 9. Documentación adicional
+## 9. Ejemplos de endpoints (resumen)
 
-- [`docs/DATABASE.md`](docs/DATABASE.md) — Modelo ER (2FN) y diccionario de tablas.
+Referencia completa con más ejemplos: [`docs/API.md`](docs/API.md).
+
+```bash
+# 1. Login (guarda la cookie de sesión)
+curl -s -c cookies.txt -X POST http://localhost:5000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"admin@nicaspot.com","password":"admin123"}'
+
+# 2. Perfil del usuario autenticado
+curl -s -b cookies.txt http://localhost:5000/api/auth/me
+
+# 3. Catálogos del usuario
+curl -s -b cookies.txt http://localhost:5000/api/catalogs/list
+
+# 4. Productos públicos de un catálogo publicado (sin auth)
+curl -s "http://localhost:5000/api/public/products?catalog_id=1"
+
+# 5. Crear un producto
+curl -s -b cookies.txt -X POST http://localhost:5000/api/products \
+  -H "Content-Type: application/json" \
+  -d '{"catalog_id":1,"category_id":2,"name":"Taza sublimada","price":8.5}'
+```
+
+Respuesta estándar: `{ "success": true|false, "message": "...", "data": ... }`.
+
+---
+
+## 10. Documentación adicional
+
+- [`docs/API.md`](docs/API.md) — Referencia de la API REST con ejemplos `curl`.
+- [`docs/DATABASE.md`](docs/DATABASE.md) — Modelo ER (hasta 3FN) y diccionario de tablas.
+- [`docs/uml/`](docs/uml/) — Diagramas UML (casos de uso, actividades, clases) + ER.
 - [`docs/ROLES.md`](docs/ROLES.md) — Roles, permisos y cómo se aplican en backend y frontend.
-- [`docs/INSTALL.md`](docs/INSTALL.md) — Instalación y ejecución local paso a paso + video de navegación.
+- [`docs/SECURITY.md`](docs/SECURITY.md) — Validación, manejo de errores, protección de rutas, sesión.
+- [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) — Despliegue en VPS con Docker (2 contenedores) + evidencia.
+- [`docs/INSTALL.md`](docs/INSTALL.md) — Instalación y ejecución local paso a paso.
 - [`CHANGELOG.md`](CHANGELOG.md) — Historial de cambios.
